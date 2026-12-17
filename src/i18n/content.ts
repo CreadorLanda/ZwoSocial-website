@@ -20,6 +20,7 @@ const en = {
       { href: '#lives', label: 'Lives' },
       { href: '#included', label: 'Everything included' },
       { href: '#faq', label: 'FAQ' },
+      { href: '/articles/', label: 'Articles' },
     ],
     cta: 'Download',
     langLabel: 'PT',
@@ -292,11 +293,27 @@ const en = {
   footer: {
     tagline: 'The freedom of a mod, without the stranger’s APK.',
     cols: [
-      { title: 'Product', links: [{ label: 'Features', href: '#features' }, { label: 'Privacy', href: '#privacy' }, { label: 'Lives', href: '#lives' }, { label: 'Everything included', href: '#included' }, { label: 'FAQ', href: '#faq' }] },
+      { title: 'Product', links: [{ label: 'Features', href: '#features' }, { label: 'Privacy', href: '#privacy' }, { label: 'Lives', href: '#lives' }, { label: 'Everything included', href: '#included' }, { label: 'FAQ', href: '#faq' }, { label: 'Articles', href: '/articles/' }] },
       { title: 'Open source', links: [{ label: 'GitHub', href: REPO }, { label: 'Contributing', href: `${REPO}/blob/main/CONTRIBUTING.md` }, { label: 'Security', href: `${REPO}/blob/main/SECURITY.md` }, { label: 'Licence', href: `${REPO}/blob/main/LICENSING.md` }] },
     ],
     legal: 'AGPL-3.0 and commercial licences.',
     noTracking: 'This site has no analytics either.',
+  },
+  articles: {
+    metaTitle: 'Articles — ZwoSocial',
+    metaDescription: 'Guides on ghost mode, anti-delete, modded messengers like GB WhatsApp and how ZwoSocial keeps your messages private.',
+    kicker: 'Articles',
+    title: ['Notes on privacy,', 'mods and messaging.'],
+    sub: 'Guides on the features people used to sideload an APK for, and plain explanations of how ZwoSocial works.',
+    home: 'Home',
+    minutes: 'min read',
+    all: 'All articles',
+    related: 'Keep reading',
+    published: 'Published',
+    updated: 'Updated',
+    ctaTitle: 'Try ZwoSocial',
+    ctaSub: 'Free on Android and iPhone. No ads, no tracking.',
+    empty: 'No articles yet.',
   },
 };
 
@@ -315,6 +332,7 @@ const pt: Content = {
       { href: '#lives', label: 'Lives' },
       { href: '#included', label: 'Tudo incluído' },
       { href: '#faq', label: 'FAQ' },
+      { href: '/pt/artigos/', label: 'Artigos' },
     ],
     cta: 'Descarregar',
     langLabel: 'EN',
@@ -587,11 +605,27 @@ const pt: Content = {
   footer: {
     tagline: 'A liberdade de um mod, sem o APK de um estranho.',
     cols: [
-      { title: 'Produto', links: [{ label: 'Funcionalidades', href: '#features' }, { label: 'Privacidade', href: '#privacy' }, { label: 'Lives', href: '#lives' }, { label: 'Tudo incluído', href: '#included' }, { label: 'FAQ', href: '#faq' }] },
+      { title: 'Produto', links: [{ label: 'Funcionalidades', href: '#features' }, { label: 'Privacidade', href: '#privacy' }, { label: 'Lives', href: '#lives' }, { label: 'Tudo incluído', href: '#included' }, { label: 'FAQ', href: '#faq' }, { label: 'Artigos', href: '/pt/artigos/' }] },
       { title: 'Código aberto', links: [{ label: 'GitHub', href: REPO }, { label: 'Contribuir', href: `${REPO}/blob/main/CONTRIBUTING.md` }, { label: 'Segurança', href: `${REPO}/blob/main/SECURITY.md` }, { label: 'Licença', href: `${REPO}/blob/main/LICENSING.md` }] },
     ],
     legal: 'Licenças AGPL-3.0 e comercial.',
     noTracking: 'Este site também não tem analytics.',
+  },
+  articles: {
+    metaTitle: 'Artigos — ZwoSocial',
+    metaDescription: 'Guias sobre modo ghost, anti-apagar, mods como o GB WhatsApp e a forma como o ZwoSocial mantém as tuas mensagens privadas.',
+    kicker: 'Artigos',
+    title: ['Notas sobre privacidade,', 'mods e mensagens.'],
+    sub: 'Guias sobre as funcionalidades que antes obrigavam a instalar um APK modificado, e explicações simples de como o ZwoSocial funciona.',
+    home: 'Início',
+    minutes: 'min de leitura',
+    all: 'Todos os artigos',
+    related: 'Continua a ler',
+    published: 'Publicado',
+    updated: 'Atualizado',
+    ctaTitle: 'Experimenta o ZwoSocial',
+    ctaSub: 'Grátis no Android e no iPhone. Sem anúncios, sem rastreio.',
+    empty: 'Ainda não há artigos.',
   },
 };
 

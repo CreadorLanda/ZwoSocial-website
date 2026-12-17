@@ -1,0 +1,59 @@
+---
+import type { Lang } from '../../i18n/content';
+import { content } from '../../i18n/content';
+import { articlePath, formatDate, readingMinutes, type Article } from '../../lib/articles';
+
+interface Props { a: Article; featured?: boolean; level?: 'h2' | 'h3' }
+const { a, featured = false, level = 'h2' } = Astro.props;
+const lang = a.data.lang as Lang;
+const t = content[lang].articles;
+const H = level;
+---
+
+<article class:list={['card', { featured }]}>
+  <a href={articlePath(a)} class="hit">
+    {a.data.tags.length > 0 && <p class="tag">{a.data.tags[0]}</p>}
+    <H class="title">{a.data.title}</H>
+    <p class="desc">{a.data.description}</p>
+    <p class="meta">
+      <time datetime={a.data.date.toISOString()}>{formatDate(a.data.date, lang)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{readingMinutes(a.body)} {t.minutes}</span>
+    </p>
+    {featured && (
+      <span class="shot" aria-hidden="true"><img src={`/screens/${lang}/home.webp`} alt="" width="420" height="941" loading="eager" /></span>
+    )}
+    <span class="go" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" /></svg>
+    </span>
+  </a>
+</article>
+
+<style>
+  .card { position: relative; border-radius: var(--radius-lg); background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 1px 0 #fff inset, 0 20px 40px -30px rgba(20, 10, 60, 0.35); transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out); }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 1px 0 #fff inset, 0 30px 50px -30px rgba(20, 10, 60, 0.45); }
+  .hit { display: flex; flex-direction: column; gap: 12px; height: 100%; padding: 28px 28px 26px; }
+  .tag { margin: 0; width: fit-content; padding: 4px 10px; border-radius: 99px; background: var(--brand-50); color: var(--brand-700); font-size: 0.75rem; font-weight: 600; }
+  .title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.45rem; line-height: 1.12; letter-spacing: -0.025em; text-wrap: balance; }
+  .desc { margin: 0; color: var(--liquid-text-2); font-size: 0.96rem; text-wrap: pretty; }
+  .meta { display: flex; gap: 8px; margin: auto 0 0; padding-top: 8px; font-size: 0.82rem; color: var(--n-500); }
+  .go { position: absolute; right: 24px; bottom: 22px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 99px; background: var(--brand-600); color: #fff;
+    transition: transform 0.5s var(--ease-out); }
+  .card:hover .go { transform: translateX(3px); }
+
+  .featured { background: var(--night); border-color: transparent; color: #fff; overflow: hidden; isolation: isolate; }
+  .featured::before { content: ''; position: absolute; inset: 0; z-index: -1;
+    background: radial-gradient(60% 90% at 90% 10%, rgba(163, 145, 255, 0.55), transparent 70%), radial-gradient(50% 80% at 10% 100%, rgba(56, 189, 248, 0.3), transparent 70%); }
+  .featured .hit { padding: 40px 40px 36px; }
+  .featured .title { font-size: clamp(1.7rem, 3vw, 2.4rem); max-width: 22ch; }
+  .featured .desc { color: rgba(255, 255, 255, 0.75); max-width: 46ch; font-size: 1.02rem; }
+  .featured .tag { background: rgba(255, 255, 255, 0.12); color: #fff; }
+  .featured .meta { color: rgba(255, 255, 255, 0.55); }
+  .featured .hit { position: relative; z-index: 1; }
+  .shot { position: absolute; right: 120px; top: 34px; width: 230px; padding: 8px; border-radius: 40px; background: linear-gradient(150deg, #3a3a46, #15151c 40%, #2a2a33);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09) inset, 0 30px 60px -10px rgba(5, 3, 15, 0.8); rotate: 6deg; pointer-events: none; }
+  .shot img { width: 100%; height: auto; border-radius: 32px; }
+  @media (max-width: 900px) { .shot { display: none; } }
+  .featured .go { right: 32px; bottom: 30px; background: #fff; color: var(--night); }
+</style>

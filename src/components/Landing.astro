@@ -15,13 +15,21 @@ import Cta from './Cta.astro';
 import Faq from './Faq.astro';
 import Footer from './Footer.astro';
 import { content, type Lang } from '../i18n/content';
+import { HOME, graph, organization, website, app, faqPage } from '../lib/seo';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = content[lang];
 ---
 
-<Base lang={lang} title={t.meta.title} description={t.meta.description}>
+<Base
+  lang={lang}
+  title={t.meta.title}
+  description={t.meta.description}
+  alternates={HOME}
+  motion
+  jsonld={graph(organization(), website(lang, t.meta.description), app(lang, t.meta.description), faqPage(t.faq.items))}
+>
   <Nav t={t.nav} />
   <main>
     <Hero t={t.hero} stores={t.stores} app={t.app} />

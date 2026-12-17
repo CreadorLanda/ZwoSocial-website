@@ -1,38 +1,85 @@
 ---
 import '../styles/global.css';
 import type { Lang } from '../i18n/content';
+import { abs, ogImage, LOCALE, NAME } from '../lib/seo';
 
 interface Props {
   lang: Lang;
   title: string;
   description: string;
+  /** Path of this page in each language, e.g. { en: '/articles/', pt: '/pt/artigos/' }.
+      A language left out has no translation of this page. */
+  alternates: Partial<Record<Lang, string>>;
+  type?: 'website' | 'article';
+  image?: string;
+  published?: Date;
+  modified?: Date;
+  jsonld?: object;
+  noindex?: boolean;
+  /** The landing page runs the full scroll choreography; other pages only need the nav. */
+  motion?: boolean;
 }
-const { lang, title, description } = Astro.props;
+const { lang, title, description, alternates, type = 'website', image = ogImage(lang), published, modified, jsonld, noindex = false, motion = false } = Astro.props;
+
+const canonical = abs(alternates[lang] ?? Astro.url.pathname);
+const other: Lang = lang === 'en' ? 'pt' : 'en';
+const rss = lang === 'pt' ? '/pt/rss.xml' : '/rss.xml';
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang === 'pt' ? 'pt-PT' : 'en'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0a0a12" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content="/icons/default.png" />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {alternates.en && <link rel="alternate" hreflang="en" href={abs(alternates.en)} />}
+    {alternates.pt && <link rel="alternate" hreflang="pt" href={abs(alternates.pt)} />}
+    {alternates.en && <link rel="alternate" hreflang="x-default" href={abs(alternates.en)} />}
+    <link rel="alternate" type="application/rss+xml" title={`${NAME} — ${lang === 'pt' ? 'Artigos' : 'Articles'}`} href={rss} />
+
+    <meta name="theme-color" content="#0b0914" />
+    <meta name="color-scheme" content="light" />
+    <meta name="application-name" content={NAME} />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/icons/default.png" />
-    <link rel="alternate" hreflang="en" href="/" />
-    <link rel="alternate" hreflang="pt" href="/pt/" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:site_name" content={NAME} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta property="og:locale" content={LOCALE[lang]} />
+    {alternates[other] && <meta property="og:locale:alternate" content={LOCALE[other]} />}
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
   </head>
   <body>
     <slot />
-    <script>
-      import '../scripts/motion';
-    </script>
+    {motion ? (
+      <script>
+        import '../scripts/motion';
+      </script>
+    ) : (
+      <script>
+        import '../scripts/page';
+      </script>
+    )}
   </body>
 </html>
