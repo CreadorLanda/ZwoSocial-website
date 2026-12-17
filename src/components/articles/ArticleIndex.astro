@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../Nav.astro';
+import Footer from '../Footer.astro';
+import ArticleCard from './ArticleCard.astro';
+import { content, type Lang } from '../../i18n/content';
+import { ARTICLES, HOME, graph, organization, breadcrumbs, abs } from '../../lib/seo';
+import { articlesIn, articlePath } from '../../lib/articles';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+const list = await articlesIn(lang);
+const [first, ...rest] = list;
+
+const jsonld = graph(
+  organization(),
+  {
+    '@type': 'CollectionPage',
+    name: t.articles.metaTitle,
+    description: t.articles.metaDescription,
+    url: abs(ARTICLES[lang]),
+    inLanguage: lang === 'pt' ? 'pt-PT' : 'en',
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: list.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(articlePath(a)), name: a.data.title })),
+    },
+  },
+  breadcrumbs([
+    { name: t.articles.home, path: HOME[lang] },
+    { name: t.articles.kicker, path: ARTICLES[lang] },
+  ]),
+);
+---
+
+<Base lang={lang} title={t.articles.metaTitle} description={t.articles.metaDescription} alternates={ARTICLES} jsonld={jsonld}>
+  <Nav t={t.nav} home={HOME[lang]} langHref={ARTICLES[lang === 'en' ? 'pt' : 'en']} />
+  <main class="page">
+    <header class="head">
+      <p class="eyebrow">{t.articles.kicker}</p>
+      <h1 class="display h-xl">{t.articles.title[0]} <span class="grad">{t.articles.title[1]}</span></h1>
+      <p class="lede">{t.articles.sub}</p>
+    </header>
+
+    {list.length === 0 ? (
+      <p class="empty">{t.articles.empty}</p>
+    ) : (
+      <div class="grid">
+        <ArticleCard a={first} featured />
+        {rest.map((a) => <ArticleCard a={a} />)}
+      </div>
+    )}
+  </main>
+  <Footer t={t.footer} nav={t.nav} home={HOME[lang]} langHref={ARTICLES[lang === 'en' ? 'pt' : 'en']} />
+</Base>
+
+<style>
+  .page { width: min(100% - 40px, var(--max)); margin: 0 auto; padding: 150px 0 90px; }
+  .head { text-align: center; margin-bottom: 56px; }
+  .eyebrow { margin: 0 auto 18px; width: fit-content; padding: 6px 14px; border-radius: 99px; background: rgba(255, 255, 255, 0.7); border: 1px solid #fff;
+    font-size: 0.8rem; font-weight: 600; color: var(--brand-700); }
+  .head h1 { max-width: 16ch; margin: 0 auto 20px; }
+  .grad { background: linear-gradient(95deg, var(--brand-600), var(--liquid-accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .grid > :global(.featured) { grid-column: 1 / -1; }
+  .empty { text-align: center; color: var(--n-500); }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .page { padding-top: 120px; } }
+</style>

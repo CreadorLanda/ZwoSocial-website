@@ -1,21 +1,22 @@
 ---
 import type { Content } from '../i18n/content';
-interface Props { t: Content['footer']; nav: Content['nav'] }
-const { t, nav } = Astro.props;
+interface Props { t: Content['footer']; nav: Content['nav']; home?: string; langHref?: string }
+const { t, nav, home = '', langHref = nav.langHref } = Astro.props;
+const to = (href: string) => (href.startsWith('#') ? `${home}${href}` : href);
 const year = new Date().getFullYear();
 ---
 
 <footer class="foot">
   <div class="inner">
     <div class="brand">
-      <a href="#top" class="logo"><img src="/logo.png" alt="" width="34" height="34" /><span>ZwoSocial</span></a>
+      <a href={home || '#top'} class="logo"><img src="/logo.png" alt="" width="34" height="34" /><span>ZwoSocial</span></a>
       <p>{t.tagline}</p>
-      <a class="lang" href={nav.langHref}>{nav.langLabel === 'PT' ? 'Português' : 'English'} →</a>
+      <a class="lang" href={langHref}>{nav.langLabel === 'PT' ? 'Português' : 'English'} →</a>
     </div>
     {t.cols.map((c) => (
       <div>
         <h4>{c.title}</h4>
-        <ul>{c.links.map((l) => <li><a href={l.href} {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}</a></li>)}</ul>
+        <ul>{c.links.map((l) => <li><a href={to(l.href)} {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}</a></li>)}</ul>
       </div>
     ))}
   </div>
