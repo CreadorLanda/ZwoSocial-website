@@ -1,0 +1,69 @@
+---
+import Kicker from './ui/Kicker.astro';
+import type { Content } from '../i18n/content';
+import Icon from './ui/Icon.astro';
+interface Props { t: Content['privacy'] }
+const { t } = Astro.props;
+const band = t.band.repeat(4);
+---
+
+<section class="privacy" id="privacy" data-privacy>
+  <Kicker n="03" label={t.kicker} />
+  <h2 class="display h-lg" data-split>
+    {t.title.map((l) => <span class="line">{l}</span>)}
+  </h2>
+  <ul class="items">
+    {t.items.map((it) => (
+      <li data-reveal>
+        <span class="ic" aria-hidden="true"><Icon name={it.icon} size={28} /></span>
+        <span>{it.label.map((l) => <span class="line">{l}</span>)}</span>
+      </li>
+    ))}
+  </ul>
+
+  <div class="band" aria-hidden="true">
+    <svg viewBox="0 -20 1440 300">
+      <path id="band-path" d="M-40 60 C 360 260, 1080 260, 1480 60" />
+      <path class="ribbon" d="M-40 60 C 360 260, 1080 260, 1480 60" />
+      <text><textPath href="#band-path" startOffset="0" data-band dominant-baseline="middle">{band}</textPath></text>
+    </svg>
+  </div>
+  <p class="rule" data-reveal>{t.rule}</p>
+</section>
+
+<style>
+  .privacy {
+    padding: clamp(100px, 12vw, 150px) 0 40px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .line { display: block; }
+  .items {
+    display: flex;
+    justify-content: center;
+    gap: clamp(28px, 7vw, 100px);
+    list-style: none;
+    margin: 56px 0 0;
+    padding: 0 20px;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+    color: var(--n-600);
+  }
+  .items li { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .ic {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 10px var(--n-50), 0 18px 30px -14px rgba(91, 61, 245, 0.35);
+  }
+  .ic { color: var(--brand-600); }
+  .band { margin-top: 30px; overflow: hidden; }
+  .band svg { max-width: none; width: max(100%, 1100px); height: auto; margin-left: 50%; translate: -50% 0; overflow: visible; }
+  #band-path { fill: none; }
+  .ribbon { fill: none; stroke: var(--brand-500); stroke-width: 64; }
+  text { fill: #fff; font-family: var(--font-display); font-size: 30px; font-weight: 500; letter-spacing: 0.02em; }
+  .rule { max-width: 34rem; margin: 10px auto 0; padding: 0 20px; color: var(--n-500); font-size: 0.95rem; }
+</style>

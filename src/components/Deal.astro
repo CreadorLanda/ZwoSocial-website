@@ -1,0 +1,88 @@
+---
+import type { Content } from '../i18n/content';
+import Icon from './ui/Icon.astro';
+interface Props { t: Content['deal'] }
+const { t } = Astro.props;
+const icons = ['warning', 'cube', 'link', 'ban', 'bug', 'skull'];
+---
+
+<section class="deal" data-deal>
+  <div class="panel" data-deal-panel>
+    <h2 class="display h-md" data-split>
+      {t.title.map((l) => <span class="line">{l}</span>)}
+    </h2>
+    <div class="rows" aria-hidden="true">
+      {t.rows.map((row, r) => (
+        <div class={`row ${r % 2 ? 'rev' : ''}`} style={`--d:${46 + r * 8}s`}>
+          {[0, 1].map(() => (
+            <div class="track">
+              {row.map((c, i) => <span class="chip"><span class="ic"><Icon name={icons[(i + r) % icons.length]} size={14} /></span>{c}</span>)}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+    <ul class="sr-only">{t.rows.flat().map((c) => <li>{c}</li>)}</ul>
+  </div>
+  <p class="after" data-split>
+    {t.after.map((l) => <span class="line">{l}</span>)}
+  </p>
+</section>
+
+<style>
+  .deal {
+    padding: 40px var(--page-pad) clamp(90px, 10vw, 140px);
+    text-align: center;
+  }
+  .panel {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 56px 0 48px;
+    border-radius: var(--radius-xl);
+    background: radial-gradient(90% 120% at 50% 0%, #1b1930, var(--night));
+    color: #fff;
+    overflow: hidden;
+  }
+  .line { display: block; }
+  .rows {
+    display: grid;
+    gap: 14px;
+    margin-top: 40px;
+    mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  }
+  .row {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--d) linear infinite;
+  }
+  .row.rev { animation-direction: reverse; }
+  .panel:hover .row { animation-play-state: paused; }
+  .track { display: flex; gap: 14px; padding-right: 14px; }
+  .chip {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .ic {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ff9a9d;
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  .after {
+    margin: 48px auto 0;
+    max-width: 40rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .after .line + .line { color: var(--brand-600); }
+</style>

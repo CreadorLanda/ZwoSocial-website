@@ -1,0 +1,55 @@
+---
+import type { Content } from '../i18n/content';
+import Phone from './ui/Phone.astro';
+import Stores from './ui/Stores.astro';
+import Home from './screens/Home.astro';
+interface Props { t: Content['cta']; stores: Content['stores']; app: Content['app'] }
+const { t, stores, app } = Astro.props;
+---
+
+<section class="cta" id="download" data-cta>
+  <div class="panel" data-cta-panel>
+    <canvas class="liquid" data-liquid="dark" data-mix="0.45" data-scale="0.3" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="copy">
+      <img class="logo" src="/logo.png" alt="" width="56" height="56" />
+      <h2 class="display h-lg" data-split>
+        {t.title.map((l) => <span class="line">{l}</span>)}
+      </h2>
+      <p class="sub">{t.sub}</p>
+      <Stores {...stores} />
+    </div>
+    <div class="device" aria-hidden="true" data-cta-phone>
+      <Phone width={280} shot="home"><Home t={app} /></Phone>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { padding: clamp(80px, 10vw, 120px) var(--page-pad) 40px; }
+  .panel {
+    position: relative;
+    max-width: 1300px;
+    margin: 0 auto;
+    min-height: 480px;
+    border-radius: var(--radius-xl);
+    background: var(--night);
+    isolation: isolate;
+    color: #fff;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+  }
+  .copy { display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 60px 30px; text-align: center; }
+  .logo { animation: tilt 4s ease-in-out infinite; }
+  @keyframes tilt { 50% { transform: rotate(-8deg) translateY(-4px); } }
+  .line { display: block; }
+  .line + .line { color: var(--brand-300); }
+  .sub { margin: -6px 0 0; color: rgba(255, 255, 255, 0.55); }
+  .device { align-self: end; justify-self: center; margin-bottom: -170px; }
+  @media (max-width: 860px) {
+    .panel { grid-template-columns: 1fr; }
+    .device { margin-bottom: -260px; }
+  }
+</style>

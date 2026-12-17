@@ -1,0 +1,121 @@
+---
+import Kicker from './ui/Kicker.astro';
+import type { Content } from '../i18n/content';
+import Icon from './ui/Icon.astro';
+interface Props { t: Content['story'] }
+const { t } = Astro.props;
+---
+
+<section class="story" id="why" data-story>
+  <Kicker n="01" label={t.kicker} />
+  <h2 class="display h-lg" data-split>
+    {t.title.map((l) => <span class="line">{l}</span>)}
+  </h2>
+
+  <div class="stage">
+    <div class="tile" data-story-tile>
+      <span class="face mod" aria-hidden="true"><Icon name="build" size={42} /></span>
+      <span class="q" aria-hidden="true">?</span>
+      <span class="face msn" aria-hidden="true"><Icon name="sparkles" size={42} /></span>
+    </div>
+    <article class="card a" data-story-a>
+      <p class="lead">{t.cardA.lead}</p>
+      <p>{t.cardA.body}</p>
+    </article>
+    <article class="card b" data-story-b>
+      <p class="lead">{t.cardB.lead}</p>
+      <p>{t.cardB.body}</p>
+    </article>
+  </div>
+</section>
+
+<style>
+  .story {
+    padding: clamp(90px, 12vw, 150px) 20px 60px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .line { display: block; }
+  .stage {
+    position: relative;
+    height: 520px;
+    max-width: 1000px;
+    margin: 56px auto 0;
+  }
+  .tile {
+    position: absolute;
+    left: 50%;
+    top: 40px;
+    translate: -50% 0;
+    width: min(420px, 80vw);
+    height: 260px;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(20, 16, 40, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+  }
+  .face {
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    border-radius: 24px;
+    color: #fff;
+    box-shadow: 0 18px 30px -18px rgba(0, 0, 0, 0.35);
+  }
+  .mod { background: linear-gradient(150deg, #b9f3d4, #6fd6a3); rotate: -6deg; }
+  .msn { background: linear-gradient(150deg, #cfe9ff, #8cc8ff); rotate: 6deg; }
+  .q {
+    font-family: var(--font-display);
+    font-size: 52px;
+    font-weight: 700;
+    color: #ff5a5f;
+    animation: bob 2.6s ease-in-out infinite;
+  }
+  @keyframes bob {
+    50% { transform: translateY(-8px) rotate(8deg); }
+  }
+  .card {
+    position: absolute;
+    top: 150px;
+    width: min(360px, 86vw);
+    padding: 26px 26px 28px;
+    border-radius: 22px;
+    text-align: left;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    box-shadow: 0 30px 60px -30px rgba(30, 20, 80, 0.45);
+  }
+  .card p { margin: 0; }
+  .card p + p { margin-top: 12px; opacity: 0.85; }
+  .card .lead {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .a {
+    left: 50%;
+    margin-left: max(-490px, calc(24px - 50vw));
+    background: var(--lilac);
+    color: var(--lilac-ink);
+    rotate: -3deg;
+  }
+  .b {
+    left: 50%;
+    margin-left: min(130px, calc(50vw - 384px));
+    top: 200px;
+    background: var(--sky);
+    color: var(--sky-ink);
+    rotate: 2deg;
+  }
+  @media (max-width: 820px) {
+    .stage { height: auto; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .tile, .card { position: relative; left: auto; top: auto; translate: none; margin: 0; }
+    .tile { height: 180px; }
+  }
+</style>

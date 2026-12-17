@@ -1,0 +1,41 @@
+---
+import type { Content } from '../i18n/content';
+interface Props { t: Content['footer']; nav: Content['nav'] }
+const { t, nav } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="foot">
+  <div class="inner">
+    <div class="brand">
+      <a href="#top" class="logo"><img src="/logo.png" alt="" width="34" height="34" /><span>ZwoSocial</span></a>
+      <p>{t.tagline}</p>
+      <a class="lang" href={nav.langHref}>{nav.langLabel === 'PT' ? 'Português' : 'English'} →</a>
+    </div>
+    {t.cols.map((c) => (
+      <div>
+        <h4>{c.title}</h4>
+        <ul>{c.links.map((l) => <li><a href={l.href} {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}</a></li>)}</ul>
+      </div>
+    ))}
+  </div>
+  <div class="base">
+    <span>© {year} ZwoSocial · {t.legal}</span>
+    <span>{t.noTracking}</span>
+  </div>
+  <div class="giant" aria-hidden="true">ZwoSocial</div>
+</footer>
+
+<style>
+  .foot { margin: 0 var(--page-pad) var(--page-pad); padding: 60px clamp(20px, 5vw, 60px) 0; border-radius: var(--radius-xl); background: var(--night); color: rgba(255, 255, 255, 0.7); overflow: hidden; }
+  .inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; letter-spacing: -0.03em; }
+  .brand p { max-width: 20rem; margin: 14px 0; font-size: 0.92rem; }
+  .lang { font-size: 0.85rem; color: var(--brand-300); }
+  h4 { margin: 4px 0 14px; color: #fff; font-size: 0.85rem; font-weight: 600; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 0.9rem; }
+  ul a:hover { color: #fff; }
+  .base { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--night-line); font-size: 0.78rem; color: rgba(255, 255, 255, 0.4); }
+  .giant { margin-top: 20px; font-family: var(--font-display); font-weight: 700; font-size: clamp(4rem, 17vw, 15rem); letter-spacing: -0.06em; line-height: 0.78; text-align: center; background: linear-gradient(180deg, rgba(150, 128, 255, 0.35), transparent 85%); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; }
+  @media (max-width: 720px) { .inner { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
+</style>

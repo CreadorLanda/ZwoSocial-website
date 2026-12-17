@@ -1,0 +1,29 @@
+---
+import { STORE } from '../../i18n/content';
+import Icon from './Icon.astro';
+interface Props {
+  play: { small: string; big: string };
+  ios: { small: string; big: string };
+}
+const { play, ios } = Astro.props;
+---
+
+<div class="stores">
+  <a class="store" href={STORE.ios} target="_blank" rel="noopener">
+    <Icon name="logo-apple" size={24} />
+    <span><small>{ios.small}</small><strong>{ios.big}</strong></span>
+  </a>
+  <a class="store" href={STORE.play} target="_blank" rel="noopener">
+    <Icon name="logo-google-playstore" size={22} />
+    <span><small>{play.small}</small><strong>{play.big}</strong></span>
+  </a>
+</div>
+
+<style>
+  .stores {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+</style>

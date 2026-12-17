@@ -1,0 +1,129 @@
+---
+import type { Content } from '../i18n/content';
+import Phone from './ui/Phone.astro';
+import Icon from './ui/Icon.astro';
+import Home from './screens/Home.astro';
+import Chat from './screens/Chat.astro';
+import PrivacyScreen from './screens/PrivacyScreen.astro';
+interface Props { t: Content['showcase']; app: Content['app']; hero: Content['hero'] }
+const { t, app, hero } = Astro.props;
+const words = [...app.showcase, ...app.showcase];
+---
+
+<section class="show" data-show>
+  <div class="panel">
+    <canvas class="liquid" data-liquid="dark" data-mix="0.38" data-scale="0.3" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="copy">
+      <h2 class="display h-lg" data-split>
+        {t.title.map((l) => <span class="line">{l}</span>)}
+      </h2>
+      <p class="lede">{t.sub}</p>
+    </div>
+
+    <div class="stage">
+      <div class="outline" aria-hidden="true">
+        <div class="ol-row" data-show-row="1">{words.map((w) => <span>{w}<i /></span>)}</div>
+        <div class="ol-row" data-show-row="-1">{[...words].reverse().map((w) => <span>{w}<i /></span>)}</div>
+      </div>
+
+      <div class="fan">
+        <div class="slot left" data-show-phone="left">
+          <Phone width={250} shot="home"><Home t={app} /></Phone>
+        </div>
+        <div class="slot right" data-show-phone="right">
+          <Phone width={250} shot="privacy"><PrivacyScreen t={app.privacy} /></Phone>
+        </div>
+        <div class="slot center" data-show-phone="center">
+          <Phone width={270} shot="chat">
+            <Chat app={app} contact={hero.phone.contact} status={hero.phone.status} bubbles={hero.phone.bubbles} />
+          </Phone>
+        </div>
+
+        <span class="sticker s1" data-show-sticker><Icon name="eye-off" size={14} />{app.privacy.rows[0].t}</span>
+        <span class="sticker s2" data-show-sticker><Icon name="trash-bin" size={14} />{app.privacy.rows[2].t}</span>
+        <span class="sticker s3" data-show-sticker><Icon name="checkmark-circle" size={14} />{app.privacy.rows[1].t}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .show { padding: var(--page-pad); }
+  .panel {
+    position: relative;
+    border-radius: var(--radius-xl);
+    background: var(--night);
+    isolation: isolate;
+    color: #fff;
+    overflow: hidden;
+    padding: clamp(70px, 9vw, 110px) 0 0;
+  }
+  .copy { text-align: center; padding: 0 20px; position: relative; z-index: 3; }
+  .line { display: block; }
+  .line + .line { color: var(--brand-300); }
+  .lede { margin-top: 20px; color: rgba(255, 255, 255, 0.55); }
+  .stage { position: relative; height: 640px; margin-top: 30px; }
+  .outline {
+    position: absolute;
+    inset: 40px 0 auto;
+    display: grid;
+    gap: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+  .ol-row { display: flex; width: max-content; white-space: nowrap; will-change: transform; }
+  .ol-row:nth-child(2) { margin-left: -40vw; }
+  .ol-row span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    padding-right: 0.25em;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    font-variation-settings: 'wdth' 75;
+    font-size: clamp(5rem, 15vw, 13rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.22);
+  }
+  .ol-row i {
+    display: inline-block;
+    width: 0.32em;
+    height: 0.32em;
+    border-radius: 50%;
+    border: 1.5px solid rgba(150, 128, 255, 0.55);
+  }
+  .fan { position: absolute; inset: 0; }
+  .slot { position: absolute; left: 50%; top: 50px; translate: -50% 0; }
+  .center { z-index: 3; top: 30px; }
+  .left, .right { z-index: 2; }
+  .sticker {
+    position: absolute;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--n-900);
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.9), 0 0 0 1.5px #000;
+  }
+  .s1 { background: var(--lilac); left: calc(50% - 300px); top: 90px; rotate: -8deg; }
+  .s2 { background: var(--mint); left: calc(50% + 170px); top: 380px; rotate: 6deg; }
+  .s3 { background: var(--butter); left: calc(50% - 250px); top: 470px; rotate: 4deg; }
+
+  @media (max-width: 760px) {
+    .stage { height: 480px; }
+    .slot :global(.phone) { --pw: 190px !important; }
+    .center :global(.phone) { --pw: 205px !important; }
+    .s1 { left: 6%; top: 40px; }
+    .s2 { left: auto; right: 6%; top: 300px; }
+    .s3 { display: none; }
+  }
+</style>

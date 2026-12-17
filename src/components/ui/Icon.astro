@@ -1,0 +1,19 @@
+---
+// Ionicons — the same icon set the app uses (@expo/vector-icons/Ionicons).
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+}
+const { name, size = 20, class: cls = '' } = Astro.props;
+const file = path.join(process.cwd(), 'node_modules/ionicons/dist/svg', `${name}.svg`);
+if (!fs.existsSync(file)) throw new Error(`Unknown Ionicon: ${name}`);
+const svg = fs
+  .readFileSync(file, 'utf8')
+  .replace(/class="ionicon"/, `class="icon ${cls}" width="${size}" height="${size}" fill="currentColor" aria-hidden="true" focusable="false"`);
+---
+
+<Fragment set:html={svg} />

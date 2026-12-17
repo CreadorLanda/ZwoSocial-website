@@ -1,0 +1,515 @@
+---
+// Lives: one phone, four kinds of live. On desktop the section is pinned and
+// scrolling moves through the modes; elsewhere they cycle on their own.
+import type { Content } from '../i18n/content';
+import Phone from './ui/Phone.astro';
+import Icon from './ui/Icon.astro';
+import { AVATAR } from './screens/avatar';
+interface Props { t: Content['lives'] }
+const { t } = Astro.props;
+
+const guests = [
+  { n: 'K', c: 'sky', mic: true, h: '24' },
+  { n: 'A', c: 'pink', mic: false, h: '61' },
+  { n: 'L', c: 'mint', mic: true, h: '9' },
+  { n: 'J', c: 'butter', mic: false, h: '17' },
+  { n: 'T', c: 'lilac', mic: true, h: '4' },
+];
+const voice = ['Kiko', 'Ana', 'Leo', 'Joana', 'Tiago', 'Rui', 'Inês', 'Bea', 'Nuno', 'Sara', 'Gil'];
+const vc = ['sky', 'pink', 'mint', 'butter', 'lilac'];
+const gems = ['#a391ff', '#38bdf8', '#f472b6', '#facc15', '#4ade80'];
+const board = Array.from({ length: 42 }, (_, i) => gems[(i * 7 + (i % 5) * 3 + Math.floor(i / 6)) % 5]);
+
+---
+
+<section class="lives" id="lives" data-lives>
+  <div class="panel">
+    <canvas class="liquid" data-liquid="dark" data-a="#F472B6" data-b="#A391FF" data-mix="0.42" data-scale="0.3" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+
+    <div class="stage" data-lives-stage>
+      <div class="copy">
+        <p class="eyebrow glassy"><span class="rec"></span><b>05</b>{t.eyebrow}</p>
+        <h2 class="display h-lg" data-split>{t.title.map((l) => <span class="line">{l}</span>)}</h2>
+        <p class="sub">{t.sub}</p>
+
+        <ol class="modes">
+          {t.modes.map((m, i) => (
+            <li>
+              <button type="button" class={`mode ${i === 0 ? 'on' : ''}`} data-lives-mode={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+                <span class="mi"><Icon name={m.icon} size={18} /></span>
+                <span class="mt">
+                  <b>{m.name}</b>
+                  <small>{m.body}</small>
+                </span>
+                <i class="bar"><em /></i>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="device" aria-hidden="true">
+        <div class="glow"></div>
+        <Phone width={300}>
+          <div class="live">
+            <!-- 0 · Solo -->
+            <div class="scene on" data-lives-scene="0">
+              <div class="cam">
+                <canvas class="lq" data-liquid="dark" data-a="#FB7185" data-b="#F59E0B" data-base="#1A0B18" data-mix="0.7" data-glow="0.25" data-scale="0.5"></canvas>
+                <span class="bokeh b1"></span><span class="bokeh b2"></span><span class="bokeh b3"></span>
+                <svg class="who" viewBox="0 0 200 260"><defs><linearGradient id="lv-sil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd2c2"/><stop offset="1" stop-color="#7b2d55"/></linearGradient></defs><circle cx="100" cy="92" r="46" fill="url(#lv-sil)"/><path d="M18 260c4-62 38-104 82-104s78 42 82 104Z" fill="url(#lv-sil)"/></svg>
+              </div>
+            </div>
+
+            <!-- 1 · Guests -->
+            <div class="scene" data-lives-scene="1">
+              <div class="cam host">
+                <canvas class="lq" data-liquid="dark" data-a="#A78BFA" data-b="#F472B6" data-base="#140B22" data-mix="0.7" data-glow="0.25" data-scale="0.5"></canvas>
+                <span class="bokeh b1"></span><span class="bokeh b3"></span>
+                <svg class="who" viewBox="0 0 200 260"><defs><linearGradient id="lv-sil2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9d8ff"/><stop offset="1" stop-color="#4b2a8a"/></linearGradient></defs><circle cx="100" cy="92" r="46" fill="url(#lv-sil2)"/><path d="M18 260c4-62 38-104 82-104s78 42 82 104Z" fill="url(#lv-sil2)"/></svg>
+              </div>
+              <div class="seats">
+                {guests.map((g) => (
+                  <span class="seat" style={`background:${AVATAR[g.c]}`}>
+                    <b>{g.n}</b>
+                    {!g.mic && <i class="off"><Icon name="mic-off" size={9} /></i>}
+                    <small><Icon name="heart" size={8} />{g.h}</small>
+                  </span>
+                ))}
+                {[0, 1, 2].map(() => <span class="seat empty"><Icon name="add" size={16} /></span>)}
+              </div>
+            </div>
+
+            <!-- 2 · Voice room -->
+            <div class="scene" data-lives-scene="2">
+              <canvas class="lq" data-liquid="dark" data-mix="0.6" data-glow="0.18" data-scale="0.5"></canvas>
+              <div class="room">
+                <div class="pres">
+                  <span class="ring talk" style={`background:${AVATAR.pink}`}>M</span>
+                  <b>{t.host}</b><small>{t.presenter}</small>
+                </div>
+                <div class="grid">
+                  {voice.map((n, i) => (
+                    <span class="vs">
+                      <span class={`ring ${i === 2 || i === 6 ? 'talk' : ''}`} style={`background:${AVATAR[vc[i % 5]]}`}>
+                        {n[0]}
+                        {i % 4 === 1 && <i class="off"><Icon name="mic-off" size={8} /></i>}
+                      </span>
+                      <small>{n}</small>
+                    </span>
+                  ))}
+                  <span class="vs"><span class="ring empty"><Icon name="add" size={14} /></span><small>{t.seat}</small></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3 · Screen -->
+            <div class="scene" data-lives-scene="3">
+              <div class="game">
+                <div class="score"><span><Icon name="star" size={10} /> 12 480</span><span>Lv 37</span></div>
+                <div class="board">{board.map((c) => <i style={`--g:${c}`} />)}</div>
+              </div>
+              <span class="share-pill"><Icon name="phone-portrait" size={10} />{t.sharing}</span>
+              <div class="pip">
+                <svg viewBox="0 0 200 260"><defs><linearGradient id="lv-sil3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd2c2"/><stop offset="1" stop-color="#7b2d55"/></linearGradient></defs><rect width="200" height="260" fill="#2a1430"/><circle cx="100" cy="100" r="50" fill="url(#lv-sil3)"/><path d="M14 260c4-62 40-104 86-104s82 42 86 104Z" fill="url(#lv-sil3)"/></svg>
+              </div>
+            </div>
+
+            <!-- shared live chrome -->
+            <div class="top">
+              <span class="hav" style={`background:${AVATAR.pink}`}>M</span>
+              <b>{t.host}</b>
+              <span class="badge">{t.badge}</span>
+              <span class="eye"><Icon name="eye" size={11} />{t.viewers}</span>
+              <span class="x"><Icon name="close" size={14} /></span>
+            </div>
+            <div class="bottom">
+              <ul class="comments">
+                {t.comments.map((c) => (
+                  <li><span class="cav" style={`background:${AVATAR[c.c]}`}>{c.n[0]}</span><span><b>{c.n}</b> {c.t}</span></li>
+                ))}
+              </ul>
+              <div class="bar-row">
+                <span class="say glassy">{t.say}</span>
+                <span class="hand"><Icon name="hand-left" size={15} /></span>
+                <span class="heart"><Icon name="heart" size={16} /></span>
+              </div>
+              <span class="hearts">{[0, 1, 2, 3, 4, 5].map((k) => <i style={`--k:${k}`}><Icon name="heart" size={14} /></i>)}</span>
+            </div>
+          </div>
+        </Phone>
+
+        <div class="float f-req glassy">
+          <span class="cav" style={`background:${AVATAR.mint}`}>L</span>
+          <span><b>Leo</b><small>{t.tools[2].t}</small></span>
+          <span class="ok"><Icon name="checkmark" size={13} /></span>
+        </div>
+        <div class="float f-stat glassy">
+          <Icon name="stats-chart" size={14} />
+          <span><b>1 438</b><small>{t.tools[4].t}</small></span>
+        </div>
+      </div>
+      <p class="caption" aria-live="polite">{t.modes.map((m, i) => <span class={i === 0 ? 'on' : ''} data-lives-cap={i}>{m.body}</span>)}</p>
+    </div>
+
+    <ul class="tools">
+      {t.tools.map((x) => (
+        <li class="glassy" data-reveal>
+          <Icon name={x.icon} size={18} />
+          <b>{x.t}</b>
+          <small>{x.d}</small>
+        </li>
+      ))}
+    </ul>
+    <p class="note"><Icon name="information-circle" size={14} />{t.note}</p>
+  </div>
+</section>
+
+<style>
+  .lives { padding: clamp(60px, 8vw, 100px) var(--page-pad) 0; }
+  .panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--night);
+    color: #f5f3ff;
+    padding: clamp(40px, 6vw, 80px) clamp(20px, 4vw, 64px) clamp(40px, 5vw, 64px);
+  }
+
+  .stage {
+    display: grid;
+    grid-template-columns: 1fr minmax(360px, 0.9fr);
+    gap: clamp(30px, 5vw, 80px);
+    align-items: center;
+    min-height: min(100svh, 860px);
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .copy { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .eyebrow {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px 6px 10px;
+    border-radius: 99px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .eyebrow b { font-family: var(--font-mono); font-weight: 500; opacity: 0.6; }
+  .rec { width: 8px; height: 8px; border-radius: 50%; background: #ff4d6d; box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.6); animation: rec 1.8s infinite; }
+  @keyframes rec { 70% { box-shadow: 0 0 0 8px rgba(255, 77, 109, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0); } }
+  h2 { margin: 0; }
+  h2 .line { display: block; }
+  h2 .line + .line,
+  h2 .line + .line :global(.word) {
+    background: linear-gradient(100deg, #ffc2dd, #f472b6 45%, #a391ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sub { margin: 0; max-width: 30rem; color: rgba(245, 243, 255, 0.7); line-height: 1.6; }
+
+  .modes { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; width: 100%; max-width: 32rem; }
+  .mode {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    overflow: hidden;
+    transition: background 0.4s, border-color 0.4s;
+  }
+  .mode:hover { background: rgba(255, 255, 255, 0.05); }
+  .mode.on {
+    background: rgba(23, 20, 31, 0.5);
+    border-color: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(18px) saturate(1.5);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  }
+  .mi {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(245, 243, 255, 0.7);
+    transition: background 0.4s, color 0.4s;
+  }
+  .mode.on .mi { background: linear-gradient(135deg, #f472b6, #a391ff); color: #120d24; }
+  .mt { display: grid; gap: 4px; }
+  .mt b { font-size: 1.02rem; font-weight: 600; color: rgba(245, 243, 255, 0.65); transition: color 0.4s; }
+  .mode.on .mt b { color: #fff; }
+  .mt small {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: rgba(245, 243, 255, 0.62);
+    display: grid;
+    grid-template-rows: 0fr;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.5s ease, opacity 0.4s;
+  }
+  .mode.on .mt small { max-height: 5em; opacity: 1; }
+  .bar { position: absolute; left: 16px; right: 16px; bottom: 0; height: 2px; background: rgba(255, 255, 255, 0.06); opacity: 0; transition: opacity 0.3s; }
+  .mode.on .bar { opacity: 1; }
+  .bar em { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, #f472b6, #a391ff); }
+
+  /* ---------- device ---------- */
+  .device { position: relative; display: grid; place-items: center; padding: 30px 0; }
+  .glow {
+    position: absolute;
+    width: 460px;
+    height: 460px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(244, 114, 182, 0.4), rgba(163, 145, 255, 0.15) 60%, transparent);
+    filter: blur(30px);
+  }
+  .float {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px 10px 10px;
+    border-radius: 18px;
+    font-size: 0.82rem;
+    box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
+  }
+  .float b { display: block; font-size: 0.9rem; }
+  .float small { color: rgba(245, 243, 255, 0.6); font-size: 0.74rem; }
+  .f-req { left: -4%; top: 22%; }
+  .f-stat { right: -2%; bottom: 20%; }
+  .f-stat > :global(.icon) { color: #f472b6; }
+  .ok { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #a391ff; color: #120d24; margin-left: 6px; }
+
+  /* ---------- live screen (em = phone screen font size) ---------- */
+  .live { position: absolute; inset: 0; background: #0b0914; }
+  .scene {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.04);
+    filter: blur(6px);
+    transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s ease;
+  }
+  .scene.on { opacity: 1; transform: none; filter: none; }
+  .lq { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cam { position: absolute; inset: 0; overflow: hidden; }
+  .cam.host { right: 24%; }
+  .who { position: absolute; left: 50%; bottom: 0; width: 92%; translate: -50% 4%; filter: blur(1.5px); opacity: 0.92; }
+  .cam.host .who { width: 110%; }
+  .bokeh { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255, 230, 200, 0.55), transparent 70%); filter: blur(4px); }
+  .b1 { width: 5em; height: 5em; left: 6%; top: 18%; }
+  .b2 { width: 3em; height: 3em; right: 10%; top: 30%; }
+  .b3 { width: 7em; height: 7em; right: -8%; top: 8%; opacity: 0.6; }
+
+  .seats {
+    position: absolute;
+    right: 0.45em;
+    top: 5.6em;
+    bottom: 11.6em;
+    width: 22%;
+    display: grid;
+    grid-auto-rows: 1fr;
+    gap: 0.3em;
+  }
+  .seat {
+    position: relative;
+    display: grid;
+    place-items: center;
+    border-radius: 0.7em;
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.9em;
+    overflow: hidden;
+  }
+  .seat.empty { background: rgba(255, 255, 255, 0.08); border: 1px dashed rgba(255, 255, 255, 0.25); color: rgba(255, 255, 255, 0.6); }
+  .seat small { position: absolute; left: 0.3em; bottom: 0.2em; display: flex; align-items: center; gap: 0.15em; font-size: 0.55em; font-weight: 700; }
+  .off { position: absolute; top: 0.3em; right: 0.3em; display: grid; place-items: center; width: 1.3em; height: 1.3em; border-radius: 50%; background: rgba(11, 9, 20, 0.7); color: #ff8fa3; }
+
+  .room { position: absolute; inset: 5.4em 0.8em 12em; display: flex; flex-direction: column; align-items: center; gap: 0.9em; }
+  .pres { display: flex; flex-direction: column; align-items: center; gap: 0.2em; }
+  .pres .ring { width: 4.4em; height: 4.4em; font-size: 1em; }
+  .pres b { font-size: 0.85em; margin-top: 0.3em; }
+  .pres small { font-size: 0.6em; color: rgba(245, 243, 255, 0.6); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.55em 0.4em; width: 100%; }
+  .vs { display: flex; flex-direction: column; align-items: center; gap: 0.25em; }
+  .vs small { font-size: 0.55em; color: rgba(245, 243, 255, 0.75); white-space: nowrap; }
+  .ring {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.7em;
+    height: 2.7em;
+    border-radius: 50%;
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.85em;
+  }
+  .ring.empty { background: rgba(255, 255, 255, 0.08); border: 1px dashed rgba(255, 255, 255, 0.3); color: rgba(255, 255, 255, 0.6); }
+  .ring.talk::after {
+    content: '';
+    position: absolute;
+    inset: -0.22em;
+    border-radius: 50%;
+    border: 0.14em solid #4ade80;
+    animation: talk 1.1s ease-in-out infinite;
+  }
+  @keyframes talk { 50% { inset: -0.38em; opacity: 0.4; } }
+  .ring .off { top: auto; bottom: -0.1em; right: -0.1em; }
+
+  .game { position: absolute; inset: 0; background: linear-gradient(180deg, #1b1240, #0d1a3a); padding: 5.6em 0.7em 0; }
+  .score { display: flex; justify-content: space-between; font-size: 0.68em; font-weight: 700; color: #ffe27a; margin: 1.8em 0.4em 0.6em; }
+  .score span { display: inline-flex; align-items: center; gap: 0.3em; }
+  .board { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.3em; padding: 0.4em; border-radius: 0.9em; background: rgba(255, 255, 255, 0.06); }
+  .board i { aspect-ratio: 1; border-radius: 0.45em; background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7), transparent 40%), var(--g); box-shadow: inset 0 -0.15em 0 rgba(0, 0, 0, 0.25); }
+  .share-pill {
+    position: absolute;
+    top: 5.3em;
+    left: 50%;
+    translate: -50% 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.35em 0.75em;
+    border-radius: 99px;
+    background: #ff4d6d;
+    color: #fff;
+    font-size: 0.58em;
+    font-weight: 700;
+    white-space: nowrap;
+    z-index: 3;
+  }
+  .pip { position: absolute; right: 0.7em; top: 9.2em; width: 4.6em; height: 6em; border-radius: 0.8em; overflow: hidden; border: 2px solid rgba(255, 255, 255, 0.9); box-shadow: 0 0.6em 1.4em rgba(0, 0, 0, 0.5); z-index: 3; }
+  .pip svg { width: 100%; height: 100%; display: block; }
+
+  .top {
+    position: absolute;
+    top: 3.2em;
+    left: 0.7em;
+    right: 0.7em;
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    z-index: 4;
+    font-size: 0.85em;
+  }
+  .hav, .cav {
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    font-weight: 800;
+  }
+  .hav { width: 2em; height: 2em; font-size: 0.85em; box-shadow: 0 0 0 2px #ff4d6d; }
+  .top b { font-size: 0.9em; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5); }
+  .badge { padding: 0.15em 0.5em; border-radius: 0.4em; background: #ff4d6d; font-size: 0.62em; font-weight: 800; letter-spacing: 0.06em; }
+  .eye { display: inline-flex; align-items: center; gap: 0.25em; padding: 0.2em 0.55em; border-radius: 99px; background: rgba(11, 9, 20, 0.45); font-size: 0.68em; font-weight: 600; margin-left: auto; }
+  .x { display: grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 50%; background: rgba(11, 9, 20, 0.45); }
+
+  .bottom { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 0.7em 2.2em; z-index: 4; }
+  .comments { list-style: none; margin: 0 0 0.6em; padding: 0; display: grid; gap: 0.4em; max-width: 74%; }
+  .comments li { display: flex; align-items: center; gap: 0.4em; font-size: 0.7em; line-height: 1.3; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6); }
+  .comments li b { font-weight: 700; color: rgba(255, 255, 255, 0.75); }
+  .cav { width: 1.9em; height: 1.9em; font-size: 0.85em; }
+  .float .cav { width: 34px; height: 34px; font-size: 0.85rem; }
+  .bar-row { display: flex; align-items: center; gap: 0.45em; }
+  .say { flex: 1; padding: 0.6em 0.9em; border-radius: 99px; font-size: 0.72em; color: rgba(245, 243, 255, 0.65); }
+  .hand, .heart { display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 50%; background: rgba(11, 9, 20, 0.5); border: 1px solid rgba(255, 255, 255, 0.14); }
+  .heart { background: linear-gradient(135deg, #ff4d6d, #f472b6); border: 0; }
+  .hearts { position: absolute; right: 1.1em; bottom: 4.6em; width: 2em; height: 12em; pointer-events: none; }
+  .hearts i {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    color: #ff6f91;
+    opacity: 0;
+    animation: rise 3.2s ease-out infinite;
+    animation-delay: calc(var(--k) * 0.55s);
+  }
+  .hearts i:nth-child(even) { color: #f9a8d4; }
+  .hearts i:nth-child(3n) { color: #c4b5fd; }
+  @keyframes rise {
+    0% { transform: translate(-50%, 0) scale(0.6); opacity: 0; }
+    15% { opacity: 1; }
+    50% { transform: translate(calc(-50% - 0.8em), -6em) scale(1.1); }
+    100% { transform: translate(calc(-50% + 0.6em), -12em) scale(0.9); opacity: 0; }
+  }
+
+  .caption { display: none; margin: 0 auto; max-width: 26rem; min-height: 4.8em; text-align: center; color: rgba(245, 243, 255, 0.72); line-height: 1.6; }
+  .caption span { display: none; }
+  .caption span.on { display: inline; }
+
+  /* ---------- tools ---------- */
+  .tools {
+    list-style: none;
+    margin: clamp(30px, 4vw, 50px) auto 0;
+    padding: 0;
+    max-width: 1180px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+  .tools li { display: grid; gap: 6px; align-content: start; padding: 18px; border-radius: 22px; }
+  .tools li > :global(.icon) { color: #f9a8d4; margin-bottom: 6px; }
+  .tools b { font-size: 0.98rem; }
+  .tools small { font-size: 0.85rem; line-height: 1.5; color: rgba(245, 243, 255, 0.62); }
+  .note {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+    max-width: 44rem;
+    margin: 26px auto 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: rgba(245, 243, 255, 0.5);
+    text-align: center;
+  }
+  .note :global(.icon) { flex: none; margin-top: 2px; }
+
+  @media (max-width: 1100px) {
+    .tools { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 900px) {
+    .stage { grid-template-columns: 1fr; min-height: 0; }
+    .copy { align-items: center; text-align: center; }
+    .modes { grid-template-columns: repeat(4, auto); justify-content: center; gap: 6px; max-width: none; }
+    .mode { flex-direction: column; align-items: center; gap: 6px; padding: 10px 12px; }
+    .mt small, .bar { display: none; }
+    .mt b { font-size: 0.8rem; }
+    .mi { width: 34px; height: 34px; }
+    .device :global(.phone) { --pw: 270px !important; }
+    .f-req { left: 0; top: 10%; }
+    .f-stat { right: 0; bottom: 12%; }
+    .caption { display: block; }
+    .tools { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .mode { padding: 8px 6px; }
+    .mt b { font-size: 0.72rem; }
+    .device :global(.phone) { --pw: 250px !important; }
+    .float { transform: scale(0.85); }
+    .f-req { left: -4%; top: 4%; transform-origin: left; }
+    .f-stat { right: -4%; bottom: 8%; transform-origin: right; }
+    .tools li { padding: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scene, .mt small { transition: none; }
+    .hearts, .ring.talk::after, .rec { animation: none; }
+  }
+</style>

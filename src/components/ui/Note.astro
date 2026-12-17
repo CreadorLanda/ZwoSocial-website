@@ -1,0 +1,18 @@
+---
+interface Props {
+  title: string;
+  body: string;
+  time: string;
+  class?: string;
+  [key: string]: unknown;
+}
+const { title, body, time, class: cls = '', ...rest } = Astro.props;
+---
+
+<div class={`note ${cls}`} {...rest}>
+  <span class="note-ic"><img src="/logo.png" alt="" width="28" height="28" /><span class="note-badge"><slot name="icon" /></span></span>
+  <div>
+    <div class="note-head"><strong>{title}</strong><time>{time}</time></div>
+    <p>{body}</p>
+  </div>
+</div>

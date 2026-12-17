@@ -1,0 +1,63 @@
+---
+// The chat list in the app's "ZwoSocial Liquid" theme: minimal header over the
+// flow, rows straight on the liquid, a floating glass tab bar.
+import type { Content } from '../../i18n/content';
+import Icon from '../ui/Icon.astro';
+import { AVATAR } from './avatar';
+interface Props { t: Content['app']; seed?: number }
+const { t } = Astro.props;
+const tabIcons = ['chatbubble', 'aperture-outline', 'compass-outline', 'notifications-outline'];
+---
+
+<div class="home">
+  <canvas class="lq" data-liquid="dark" data-scale="0.6" aria-hidden="true"></canvas>
+  <div class="bar">
+    <span class="me">Z</span>
+    <strong>{t.tabs[0]}</strong>
+    <span class="acts"><Icon name="search" size={18} /><Icon name="call-outline" size={17} /><Icon name="settings-outline" size={17} /></span>
+  </div>
+  <ul class="list">
+    {t.chats.map((c) => (
+      <li>
+        <span class="av" style={`background:${AVATAR[c.c]}`}>{c.name[0]}</span>
+        <div class="mid">
+          <b>{c.name}</b>
+          <span class="prev">{c.locked && <Icon name="lock-closed" size={11} />}{c.text}</span>
+        </div>
+        <div class="end">
+          <time class={c.unread ? 'hot' : ''}>{c.time}</time>
+          {c.unread > 0 && <span class="badge">{c.unread}</span>}
+        </div>
+      </li>
+    ))}
+  </ul>
+  <nav class="tabbar glassy">
+    {t.tabs.map((tab, i) => (
+      <span class={i === 0 ? 'on' : ''}><Icon name={tabIcons[i]} size={17} /><small>{tab}</small></span>
+    ))}
+  </nav>
+</div>
+
+<style>
+  .home { position: absolute; inset: 0; background: #0b0914; color: #f5f3ff; display: flex; flex-direction: column; }
+  .lq { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .bar, .list, .tabbar { position: relative; z-index: 1; }
+  .bar { display: flex; align-items: center; gap: 0.6em; padding: 3.3em 1em 0.6em; }
+  .me { display: grid; place-items: center; width: 2em; height: 2em; border-radius: 50%; background: linear-gradient(135deg,#a391ff,#38bdf8); color: #120d24; font-weight: 800; font-size: 0.85em; }
+  .bar strong { font-size: 1.5em; letter-spacing: -0.03em; flex: 1; }
+  .acts { display: flex; gap: 0.85em; color: #f5f3ff; }
+  .list { list-style: none; margin: 0; padding: 0.2em 0; }
+  li { display: flex; align-items: center; gap: 0.75em; padding: 0.6em 1em; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .av { flex: none; display: grid; place-items: center; width: 2.8em; height: 2.8em; border-radius: 50%; color: #fff; font-weight: 700; box-shadow: 0 0 0 1.5px rgba(255,255,255,.18); }
+  .mid { flex: 1; min-width: 0; }
+  .mid b { display: block; font-size: 0.95em; }
+  .prev { display: flex; align-items: center; gap: 0.3em; font-size: 0.8em; color: #bdb8d1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .end { display: flex; flex-direction: column; align-items: flex-end; gap: 0.3em; }
+  time { font-size: 0.68em; color: #ada7c2; }
+  time.hot { color: #a391ff; font-weight: 600; }
+  .badge { display: grid; place-items: center; min-width: 1.5em; height: 1.5em; padding: 0 0.4em; border-radius: 99px; background: #a391ff; color: #120d24; font-size: 0.68em; font-weight: 800; }
+  .tabbar { position: absolute; left: 0.8em; right: 0.8em; bottom: 1.9em; display: flex; justify-content: space-around; padding: 0.5em 0.3em; border-radius: 99px; }
+  .tabbar span { display: flex; flex-direction: column; align-items: center; gap: 0.15em; color: #8a849f; padding: 0.15em 0.6em; border-radius: 99px; }
+  .tabbar small { font-size: 0.58em; font-weight: 600; }
+  .tabbar .on { color: #a391ff; background: rgba(163,145,255,0.16); }
+</style>

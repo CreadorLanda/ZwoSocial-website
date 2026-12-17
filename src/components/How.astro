@@ -1,0 +1,230 @@
+---
+import type { Content } from '../i18n/content';
+import Phone from './ui/Phone.astro';
+import Icon from './ui/Icon.astro';
+interface Props { t: Content['how'] }
+const { t } = Astro.props;
+const s = t.screens;
+---
+
+<section class="how" id="how" data-how>
+  <div class="panel">
+    <canvas class="liquid" data-liquid="dark" data-mix="0.34" data-scale="0.3" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="rings" aria-hidden="true"></div>
+    <h2 class="display h-lg" data-split>
+      {t.title.map((l) => <span class="line">{l}</span>)}
+    </h2>
+
+    <div class="grid">
+      <div class="left">
+        {t.steps.map((step, i) => (
+          <div class="step" data-how-step={i}>
+            <span class="num">{i + 1}</span>
+            <h3 class="display">{step.title.map((l) => <span class="line">{l}</span>)}</h3>
+            <div class={`viz v${i}`} aria-hidden="true">
+              {i === 0 && (
+                <svg viewBox="0 0 320 80" fill="none">
+                  <path class="wave" d="M0 50 H150 C160 50 162 20 170 20 C178 20 178 70 186 70 C194 70 194 8 204 8 C214 8 212 62 222 62 C232 62 230 34 240 34 C250 34 252 50 262 50 H320" />
+                </svg>
+              )}
+              {i === 1 && <span class="spinner">{Array.from({ length: 10 }).map((_, k) => <i style={`--k:${k}`} />)}</span>}
+              {i === 2 && <span class="mini-note"><img src="/logo.png" alt="" width="18" height="18" /><b>{s.lockFrom}</b> {s.typing}</span>}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="device">
+        <Phone width={290}>
+          <div class="scr s0" data-how-screen="0">
+            <canvas class="lq" data-liquid="dark" data-scale="0.6" aria-hidden="true"></canvas>
+            <div class="chat-head glassy"><span class="av">A</span><strong>{s.lockFrom}</strong></div>
+            <div class="msgs">
+              <div class="bubble them">{s.before}</div>
+              <div class="bubble me" data-how-sent>{s.typing}</div>
+              <div class="enc"><Icon name="lock-closed" size={11} /> {s.encrypting}</div>
+            </div>
+            <div class="composer glassy"><span data-type={s.typing}></span><i class="send"><Icon name="send" size={13} /></i></div>
+          </div>
+          <div class="scr s1" data-how-screen="1">
+            <canvas class="lq" data-liquid="dark" data-mix="0.32" data-scale="0.6" aria-hidden="true"></canvas>
+            <span class="srv"><Icon name="server-outline" size={11} /> {s.server}</span>
+            <div class="cipher glassy" data-cipher></div>
+          </div>
+          <div class="scr s2" data-how-screen="2">
+            <canvas class="lq" data-liquid="dark" data-mix="0.75" data-glow="0.2" data-scale="0.6" aria-hidden="true"></canvas>
+            <div class="clock"><span>9:41</span></div>
+            <div class="lock-note glassy" data-how-lock>
+              <img src="/logo.png" alt="" width="30" height="30" />
+              <div>
+                <div class="lh"><strong>{s.lockFrom}</strong><time>{s.now}</time></div>
+                <p>{s.typing}</p>
+                <small><Icon name="lock-open" size={10} /> {s.decrypted}</small>
+              </div>
+            </div>
+          </div>
+        </Phone>
+      </div>
+
+      <div class="right">
+        {t.steps.map((step, i) => (
+          <div class="copy" data-how-copy={i}>
+            <p>{step.body[0]}</p>
+            <p class="muted">{step.body[1]}</p>
+          </div>
+        ))}
+        <div class="progress" aria-hidden="true">{t.steps.map((_, i) => <i data-how-bar={i}><b /></i>)}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .how {
+    padding: 0 var(--page-pad);
+  }
+  .panel {
+    position: relative;
+    min-height: 100svh;
+    border-radius: var(--radius-xl);
+    background: var(--night);
+    color: #fff;
+    overflow: hidden;
+    isolation: isolate;
+    padding: clamp(60px, 9vh, 100px) 24px 40px;
+    text-align: center;
+  }
+  .rings {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      repeating-radial-gradient(circle at 50% 62%, transparent 0 79px, rgba(255, 255, 255, 0.04) 80px 81px);
+  }
+  .line { display: block; }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: clamp(24px, 5vw, 80px);
+    max-width: 1100px;
+    margin: 44px auto 0;
+    text-align: left;
+  }
+  .left, .right { position: relative; height: 300px; }
+  .step, .copy {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .num {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    font-weight: 600;
+  }
+  .step h3 {
+    margin: 16px 0 22px;
+    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .viz { height: 80px; display: flex; align-items: center; }
+  .v0 svg { width: 100%; max-width: 320px; margin-left: -40px; }
+  .wave {
+    stroke: var(--brand-400);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-dasharray: 620;
+    animation: draw 2.8s var(--ease-out) infinite;
+    filter: drop-shadow(0 0 6px rgba(150, 128, 255, 0.8));
+  }
+  @keyframes draw {
+    0% { stroke-dashoffset: 620; }
+    60%, 100% { stroke-dashoffset: 0; }
+  }
+  .spinner { position: relative; width: 44px; height: 44px; animation: spin 1.4s steps(10) infinite; }
+  .spinner i {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 3px;
+    height: 12px;
+    margin-left: -1.5px;
+    border-radius: 3px;
+    background: var(--brand-400);
+    transform-origin: 50% 22px;
+    transform: rotate(calc(var(--k) * 36deg));
+    opacity: calc(0.15 + var(--k) * 0.085);
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .mini-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.85rem;
+  }
+  .mini-note img { border-radius: 5px; }
+  .copy p { margin: 0 0 14px; font-size: 0.98rem; max-width: 22rem; }
+  .copy .muted { color: rgba(255, 255, 255, 0.42); }
+  .progress { position: absolute; bottom: 0; left: 0; display: flex; gap: 6px; }
+  .progress i { display: block; width: 36px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+  .progress b { display: block; height: 100%; background: var(--brand-400); transform-origin: left; transform: scaleX(0); }
+
+  /* screens */
+  .scr { position: absolute; inset: 0; display: flex; flex-direction: column; background: #0b0914; }
+  .scr > :not(.lq) { position: relative; }
+  .lq { position: absolute; inset: 0; width: 100%; height: 100%; }
+  
+  .chat-head { display: flex; align-items: center; gap: 10px; margin: 44px 9px 0; padding: 8px 12px 8px 8px; border-radius: 20px; font-size: 14px; }
+  .msgs :global(.bubble) { border-radius: 20px; backdrop-filter: blur(10px); }
+  .msgs :global(.bubble.them) { background: rgba(255, 255, 255, 0.11); }
+  .msgs :global(.bubble.me) { background: rgba(118, 92, 255, 0.78); }
+  .av { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #ff6fb5, #ffd93d); color: #3b1030; font-weight: 700; font-size: 13px; }
+  .msgs { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 14px; font-size: 13px; }
+  .enc { margin-left: auto; display: flex; align-items: center; gap: 4px; font-size: 10.5px; color: var(--brand-300); }
+  .composer { display: flex; align-items: center; gap: 8px; margin: 0 12px 30px; padding: 6px 6px 6px 14px; border-radius: 99px; font-size: 12.5px; min-height: 38px; }
+  .composer span { flex: 1; color: rgba(255, 255, 255, 0.85); }
+  .composer span::after { content: '|'; margin-left: 1px; animation: caret 1s steps(1) infinite; color: var(--brand-400); }
+  @keyframes caret { 50% { opacity: 0; } }
+  .send { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #7c5cff; font-style: normal; font-weight: 700; }
+  .s1 { padding: 62px 14px 30px; gap: 12px; }
+  .srv { display: flex; align-items: center; gap: 5px; align-self: center; font-size: 10.5px; padding: 4px 10px; border-radius: 99px; background: rgba(255, 90, 95, 0.15); color: #ff9a9d; }
+  .cipher { font-family: var(--font-mono); font-size: 10.5px; line-height: 1.55; color: rgba(196, 184, 255, 0.85); word-break: break-all; overflow: hidden; flex: 1; padding: 12px; border-radius: 18px; }
+  .s2 { align-items: center; padding-top: 70px; }
+  .clock span { font-family: var(--font-display); font-size: 64px; font-weight: 500; letter-spacing: -0.04em; }
+  .lock-note { display: flex; gap: 9px; width: 88%; margin-top: 30px; padding: 11px; border-radius: 20px; font-size: 12px; text-align: left; }
+  .lock-note img { border-radius: 8px; flex: none; }
+  .lock-note p { margin: 2px 0 4px; }
+  .lock-note small { display: flex; align-items: center; gap: 4px; color: #b9f3d4; font-size: 10px; }
+  .lh { display: flex; justify-content: space-between; }
+  .lh time { opacity: 0.5; font-size: 10.5px; }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .panel { padding-top: 48px; }
+    .grid { margin-top: 20px; gap: 14px; }
+    .left { height: 92px; width: 100%; }
+    .right { height: 96px; width: 100%; }
+    .step, .copy { align-items: center; }
+    .step h3 { margin: 8px 0 0; font-size: 1.35rem; }
+    .step h3 .line { display: inline; }
+    .step h3 .line + .line::before { content: ' '; }
+    .viz, .copy .muted { display: none; }
+    .copy p { font-size: 0.9rem; }
+    .device { order: -1; }
+    .device :global(.phone) { --pw: min(190px, 24svh) !important; }
+    .progress { left: 50%; translate: -50% 0; }
+  }
+</style>

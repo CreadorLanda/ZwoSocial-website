@@ -1,0 +1,44 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  class?: string;
+  width?: number;
+  time?: string;
+  /** Name of a real screenshot in public/screens/ (png, webp or jpg). When it
+      exists it replaces the built-in screen. */
+  shot?: string;
+  dark?: boolean;
+  [key: string]: unknown;
+}
+const { class: cls = '', width = 260, time = '9:41', shot, dark = true, ...rest } = Astro.props;
+
+let shotSrc: string | null = null;
+if (shot) {
+  for (const ext of ['png', 'webp', 'jpg']) {
+    if (fs.existsSync(path.join(process.cwd(), 'public/screens', `${shot}.${ext}`))) {
+      shotSrc = `/screens/${shot}.${ext}`;
+      break;
+    }
+  }
+}
+---
+
+<div class={`phone ${cls}`} style={`--pw:${width}px`} {...rest}>
+  <div class={`phone-screen ${dark ? '' : 'light'}`}>
+    {shotSrc ? (
+      <img class="phone-shot" src={shotSrc} alt="" loading="lazy" decoding="async" />
+    ) : (
+      <>
+        <div class="phone-island"></div>
+        <div class="phone-status" aria-hidden="true">
+          <span>{time}</span>
+          <span class="bars"><i></i><i></i></span>
+        </div>
+        <slot />
+        <div class="phone-home"></div>
+      </>
+    )}
+  </div>
+</div>

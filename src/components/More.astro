@@ -1,0 +1,296 @@
+---
+import Kicker from './ui/Kicker.astro';
+// Four everyday features, each on its own phone in the Liquid theme.
+import type { Content } from '../i18n/content';
+import Phone from './ui/Phone.astro';
+import Icon from './ui/Icon.astro';
+import { AVATAR } from './screens/avatar';
+interface Props { t: Content['more']; app: Content['app'] }
+const { t, app } = Astro.props;
+const [stories, location, game, activity] = t.items as any[];
+const tabIcons = ['chatbubble-outline', 'aperture-outline', 'compass-outline', 'notifications'];
+---
+
+<section class="more" id="more" data-more-sec>
+  <canvas class="liquid" data-liquid="light" data-scale="0.3" aria-hidden="true"></canvas>
+  <div class="head">
+    <Kicker n="04" label={t.kicker} />
+    <h2 class="display h-lg" data-split>{t.title.map((l) => <span class="line">{l}</span>)}</h2>
+    <p class="lede" data-reveal>{t.sub}</p>
+  </div>
+
+  <div class="row">
+    <!-- Stories -->
+    <article class="item i0" data-more-item data-reveal>
+      <div class="ph" aria-hidden="true">
+        <Phone width={250}>
+          <div class="scr story">
+            <canvas class="lq" data-liquid="dark" data-a="#FDBA74" data-b="#F472B6" data-base="#2B1030" data-mix="0.75" data-glow="0.3" data-scale="0.5"></canvas>
+            <span class="sun"></span>
+            <svg class="hills" viewBox="0 0 200 120" preserveAspectRatio="none"><path d="M0 70 C40 40 70 60 100 50 C130 40 160 20 200 40 V120 H0Z" fill="rgba(60,20,70,.55)"/><path d="M0 95 C50 70 90 95 130 80 C160 70 180 75 200 70 V120 H0Z" fill="rgba(30,10,40,.75)"/></svg>
+            <div class="sbars"><i class="done" /><i class="now" /><i /></div>
+            <div class="shead"><span class="cav" style={`background:${AVATAR.pink}`}>A</span><b>Ana</b><small>2h</small></div>
+            <span class="song glassy"><Icon name="musical-notes" size={10} />{stories.song}</span>
+            <div class="stools">
+              <span>Aa</span><span><Icon name="brush" size={12} /></span><span class="hot"><Icon name="water" size={12} /></span><span><Icon name="musical-note" size={12} /></span>
+            </div>
+            <svg class="doodle" viewBox="0 0 120 60" fill="none"><path d="M6 40c14-26 26-30 30-12s10 22 22 2 22-26 28-8 10 14 26-6" stroke="#ffe27a" stroke-width="4" stroke-linecap="round"/></svg>
+            <span class="blurpatch"><b>AB-12-CD</b><i /></span>
+            <div class="poll">
+              <b>{stories.poll.q}</b>
+              <span class="opt"><em style="--w:68%"></em><span>{stories.poll.a}</span><span>68%</span></span>
+              <span class="opt"><em style="--w:32%"></em><span>{stories.poll.b}</span><span>32%</span></span>
+            </div>
+            <div class="sfoot"><span class="cf"><Icon name="star" size={9} />{stories.cf}</span><span class="go"><Icon name="arrow-forward" size={12} /></span></div>
+          </div>
+        </Phone>
+      </div>
+      <div class="txt">
+        <div class="chips">{stories.chips.map((c: string) => <span>{c}</span>)}</div>
+        <h3>{stories.title}</h3>
+        <p>{stories.body}</p>
+      </div>
+    </article>
+
+    <!-- Live location -->
+    <article class="item i1" data-more-item data-reveal>
+      <div class="ph" aria-hidden="true">
+        <Phone width={250}>
+          <div class="scr chatbg">
+            <canvas class="lq" data-liquid="dark" data-scale="0.5"></canvas>
+            <div class="chead glassy"><Icon name="chevron-back" size={15} /><span class="cav" style={`background:${AVATAR.sky}`}>K</span><b>Kiko</b></div>
+            <span class="sys"><Icon name="lock-closed" size={9} />{app.e2ee}</span>
+            <div class="msg them">{location.msgs[0]}</div>
+            <div class="locb">
+              <svg class="map" viewBox="0 0 200 130">
+                <rect width="200" height="130" fill="#d9e6f2"/>
+                <path d="M0 96 C50 84 80 110 130 96 S190 80 200 84 V130 H0Z" fill="#9cc9ee"/>
+                <rect x="120" y="14" width="56" height="34" rx="6" fill="#bfe3c4"/>
+                <g stroke="#fff" stroke-linecap="round"><path d="M-5 40 H210" stroke-width="7"/><path d="M60 -5 V140" stroke-width="7"/><path d="M-5 70 L210 52" stroke-width="5"/><path d="M110 -5 L150 140" stroke-width="5"/><path d="M20 -5 V140" stroke-width="3"/><path d="M-5 16 H210" stroke-width="3"/></g>
+                <path d="M60 70 L110 60 L132 46" stroke="#7c5cff" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="1 7"/>
+              </svg>
+              <span class="pin"><i /><span class="cav" style={`background:${AVATAR.lilac}`}>T</span></span>
+              <div class="locinfo">
+                <span><b><span class="dot" />{location.label}</b><small>{location.until}</small></span>
+                <span class="stop">{location.stop}</span>
+              </div>
+            </div>
+            <div class="msg them small">{location.msgs[1]}</div>
+            <div class="comp"><span class="glassy">{app.message}</span><i><Icon name="mic" size={12} /></i></div>
+          </div>
+        </Phone>
+      </div>
+      <div class="txt">
+        <div class="chips">{location.chips.map((c: string, i: number) => <span>{i === 0 && <Icon name="lock-closed" size={10} />}{c}</span>)}</div>
+        <h3>{location.title}</h3>
+        <p>{location.body}</p>
+      </div>
+    </article>
+
+    <!-- Two truths and a lie -->
+    <article class="item i2" data-more-item data-reveal>
+      <div class="ph" aria-hidden="true">
+        <Phone width={250}>
+          <div class="scr chatbg">
+            <canvas class="lq" data-liquid="dark" data-a="#A391FF" data-b="#4ADE80" data-mix="0.55" data-scale="0.5"></canvas>
+            <div class="chead glassy"><Icon name="chevron-back" size={15} /><span class="cav" style={`background:${AVATAR.lilac}`}>W</span><b>Weekend crew</b></div>
+            <div class="gcard glassy">
+              <div class="gtop"><span class="gi"><Icon name="game-controller" size={13} /></span><b>{game.title}</b></div>
+              <small class="round">{game.round} · Joana</small>
+              {game.lines.map((l: string, i: number) => (
+                <span class={`gline ${i === 1 ? 'pick' : ''}`}><i>{i + 1}</i>{l}<em>{['2', '5', '1'][i]}</em></span>
+              ))}
+              <span class="vote">{game.vote}</span>
+              <span class="seal"><Icon name="finger-print" size={10} />{game.seal}</span>
+            </div>
+            <div class="voters">{['pink', 'sky', 'mint', 'butter'].map((c, i) => <span class="cav" style={`background:${AVATAR[c]}`}>{'AKLT'[i]}</span>)}<small>+4</small></div>
+          </div>
+        </Phone>
+      </div>
+      <div class="txt">
+        <div class="chips">{game.chips.map((c: string) => <span>{c}</span>)}</div>
+        <h3>{game.title}</h3>
+        <p>{game.body}</p>
+      </div>
+    </article>
+
+    <!-- Activity -->
+    <article class="item i3" data-more-item data-reveal>
+      <div class="ph" aria-hidden="true">
+        <Phone width={250}>
+          <div class="scr act">
+            <canvas class="lq" data-liquid="dark" data-scale="0.5"></canvas>
+            <div class="ahead"><b>{app.tabs[3]}</b><Icon name="checkmark-done" size={16} /></div>
+            <ul>
+              {activity.rows.map((r: any, i: number) => (
+                <li>
+                  <span class="aic" style={`background:${AVATAR[r.c]}`}><Icon name={r.icon} size={13} /></span>
+                  <span class="at"><b>{r.t}</b><small>{r.d}</small></span>
+                  {i < 2 && <span class="ud" />}
+                </li>
+              ))}
+            </ul>
+            <nav class="tabbar glassy">
+              {app.tabs.map((tab, i) => (
+                <span class={i === 3 ? 'on' : ''}><Icon name={tabIcons[i]} size={14} /><small>{tab}</small>{i === 3 && <em>2</em>}</span>
+              ))}
+            </nav>
+          </div>
+        </Phone>
+      </div>
+      <div class="txt">
+        <div class="chips">{activity.chips.map((c: string) => <span>{c}</span>)}</div>
+        <h3>{activity.title}</h3>
+        <p>{activity.body}</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .more {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin: clamp(60px, 8vw, 100px) var(--page-pad) 0;
+    padding: clamp(70px, 9vw, 120px) 0 clamp(60px, 8vw, 100px);
+    border-radius: var(--radius-xl);
+    background: var(--liquid-bg);
+  }
+  .head { text-align: center; padding: 0 20px; }
+  .head h2 { margin: 0 0 16px; }
+  .head h2 .line { display: block; }
+  .head .lede { margin: 0 auto; max-width: 34rem; color: var(--liquid-text-2); }
+
+  .row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(14px, 2vw, 28px);
+    max-width: 1240px;
+    margin: clamp(40px, 6vw, 70px) auto 0;
+    padding: 0 clamp(16px, 3vw, 40px);
+  }
+  .item { display: flex; flex-direction: column; gap: 22px; }
+  .ph { display: grid; place-items: center; padding: 18px 0; border-radius: 30px; }
+  .ph :global(.phone) { box-shadow: 0 40px 60px -30px rgba(40, 20, 100, 0.55); }
+  .txt { padding: 0 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .chips span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(20, 16, 40, 0.08);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #5b3df5;
+  }
+  .txt h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: 1.3rem; letter-spacing: -0.02em; }
+  .txt p { margin: 0; color: var(--liquid-text-2); font-size: 0.95rem; line-height: 1.6; }
+
+  /* ---------- shared screen bits (em = screen font) ---------- */
+  .scr { position: absolute; inset: 0; background: #0b0914; color: #f5f3ff; overflow: hidden; }
+  .chatbg > :not(.lq), .act > .ahead, .act > ul { position: relative; }
+  .lq { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cav { flex: none; display: grid; place-items: center; width: 2em; height: 2em; border-radius: 50%; color: #fff; font-weight: 800; font-size: 0.8em; }
+
+  /* stories */
+  .story .sun { position: absolute; left: 50%; top: 34%; width: 7em; height: 7em; translate: -50% 0; border-radius: 50%; background: radial-gradient(circle, #ffe7a8, #ffb37a 55%, transparent 72%); }
+  .story .hills { position: absolute; left: 0; bottom: 0; width: 100%; height: 45%; }
+  .sbars { position: absolute; top: 2.6em; left: 0.7em; right: 0.7em; display: flex; gap: 0.25em; }
+  .sbars i { flex: 1; height: 0.18em; border-radius: 9px; background: rgba(255, 255, 255, 0.35); }
+  .sbars .done { background: #fff; }
+  .sbars .now { background: linear-gradient(90deg, #fff 55%, rgba(255, 255, 255, 0.35) 55%); }
+  .shead { position: absolute; top: 3.3em; left: 0.7em; display: flex; align-items: center; gap: 0.45em; font-size: 0.85em; }
+  .shead small { opacity: 0.7; font-size: 0.8em; }
+  .song { position: absolute; top: 6em; left: 0.7em; display: inline-flex; align-items: center; gap: 0.3em; padding: 0.3em 0.7em; border-radius: 99px; font-size: 0.6em; font-weight: 600; }
+  .stools { position: absolute; right: 0.6em; top: 6em; display: grid; gap: 0.45em; }
+  .stools span { display: grid; place-items: center; width: 2.1em; height: 2.1em; border-radius: 50%; background: rgba(11, 9, 20, 0.4); font-size: 0.75em; font-weight: 800; backdrop-filter: blur(8px); }
+  .stools .hot { background: #fff; color: #5b3df5; }
+  .doodle { position: absolute; left: 8%; top: 24%; width: 52%; }
+  .blurpatch { position: absolute; left: 12%; top: 52%; padding: 0.4em 0.7em; border-radius: 0.4em; background: #f5f3ff; color: #14121f; font-family: var(--font-mono); font-size: 0.7em; font-weight: 700; overflow: hidden; }
+  .blurpatch i { position: absolute; inset: 0; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); background: rgba(255, 255, 255, 0.15); }
+  .poll { position: absolute; left: 50%; bottom: 4.4em; translate: -50% 0; width: 78%; display: grid; gap: 0.35em; padding: 0.7em; border-radius: 1em; background: rgba(255, 255, 255, 0.92); color: #14121f; box-shadow: 0 0.8em 1.6em rgba(0, 0, 0, 0.3); }
+  .poll b { font-size: 0.78em; text-align: center; margin-bottom: 0.2em; }
+  .opt { position: relative; display: flex; justify-content: space-between; padding: 0.4em 0.7em; border-radius: 0.6em; background: #ecebf5; font-size: 0.66em; font-weight: 700; overflow: hidden; }
+  .opt em { position: absolute; inset: 0 auto 0 0; width: var(--w); background: linear-gradient(90deg, #c4b5fd, #f9a8d4); }
+  .opt span { position: relative; }
+  .sfoot { position: absolute; bottom: 1.6em; left: 0.7em; right: 0.7em; display: flex; justify-content: space-between; align-items: center; }
+  .cf { display: inline-flex; align-items: center; gap: 0.3em; padding: 0.35em 0.7em; border-radius: 99px; background: #22c55e; font-size: 0.6em; font-weight: 700; }
+  .go { display: grid; place-items: center; width: 2em; height: 2em; border-radius: 50%; background: #fff; color: #14121f; }
+
+  /* chat-like */
+  .chatbg { display: flex; flex-direction: column; gap: 0.5em; padding: 2.7em 0.55em 1.6em; }
+  .chead { display: flex; align-items: center; gap: 0.45em; padding: 0.45em 0.6em; border-radius: 1.2em; font-size: 0.85em; }
+  .sys { align-self: center; display: inline-flex; align-items: center; gap: 0.3em; margin: 0.3em 0; padding: 0.35em 0.7em; border-radius: 0.7em; background: rgba(255, 255, 255, 0.08); color: #c8c3da; font-size: 0.5em; text-align: center; }
+  .msg { max-width: 70%; padding: 0.5em 0.8em; border-radius: 1.2em; font-size: 0.75em; }
+  .msg.them { background: rgba(255, 255, 255, 0.11); }
+  .locb { align-self: flex-end; width: 82%; border-radius: 1.2em; overflow: hidden; background: rgba(118, 92, 255, 0.78); position: relative; }
+  .map { display: block; width: 100%; height: auto; }
+  .pin { position: absolute; left: 66%; top: 34%; translate: -50% -50%; display: grid; place-items: center; }
+  .pin i { position: absolute; width: 3.4em; height: 3.4em; border-radius: 50%; background: rgba(124, 92, 255, 0.35); animation: ping 2s ease-out infinite; }
+  .pin .cav { box-shadow: 0 0 0 0.18em #fff; }
+  @keyframes ping { from { transform: scale(0.4); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
+  .locinfo { display: flex; align-items: center; justify-content: space-between; gap: 0.4em; padding: 0.5em 0.7em; }
+  .locinfo b { display: flex; align-items: center; gap: 0.35em; font-size: 0.68em; }
+  .locinfo small { display: block; font-size: 0.56em; opacity: 0.75; margin-top: 0.15em; }
+  .dot { width: 0.5em; height: 0.5em; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 0.2em rgba(74, 222, 128, 0.3); }
+  .stop { padding: 0.35em 0.7em; border-radius: 99px; background: rgba(255, 255, 255, 0.2); font-size: 0.58em; font-weight: 700; }
+  .comp { margin-top: auto; display: flex; gap: 0.4em; align-items: center; }
+  .comp span { flex: 1; padding: 0.55em 0.8em; border-radius: 99px; font-size: 0.68em; color: #ada7c2; }
+  .comp i { display: grid; place-items: center; width: 2.1em; height: 2.1em; border-radius: 50%; background: #7c5cff; }
+
+  /* game */
+  .gcard { margin-top: 0.6em; display: grid; gap: 0.4em; padding: 0.8em; border-radius: 1.3em; }
+  .gtop { display: flex; align-items: center; gap: 0.45em; }
+  .gtop b { font-size: 0.8em; }
+  .gi { display: grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 0.6em; background: linear-gradient(135deg, #a391ff, #4ade80); color: #120d24; }
+  .round { font-size: 0.56em; color: #ada7c2; margin-bottom: 0.3em; }
+  .gline { display: flex; align-items: center; gap: 0.5em; padding: 0.55em 0.6em; border-radius: 0.8em; background: rgba(255, 255, 255, 0.07); font-size: 0.66em; border: 1px solid transparent; }
+  .gline i { display: grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: rgba(255, 255, 255, 0.12); font-style: normal; font-weight: 800; font-size: 0.85em; }
+  .gline em { margin-left: auto; font-style: normal; font-weight: 700; color: #ada7c2; }
+  .gline.pick { border-color: #a391ff; background: rgba(163, 145, 255, 0.16); }
+  .gline.pick i { background: #a391ff; color: #120d24; }
+  .vote { margin-top: 0.3em; text-align: center; padding: 0.6em; border-radius: 99px; background: #7c5cff; font-size: 0.68em; font-weight: 700; }
+  .seal { justify-self: center; display: inline-flex; align-items: center; gap: 0.3em; font-family: var(--font-mono); font-size: 0.5em; color: #9ce6c3; }
+  .voters { display: flex; align-items: center; justify-content: center; margin-top: 0.6em; }
+  .voters .cav { margin-left: -0.4em; box-shadow: 0 0 0 0.15em #0b0914; }
+  .voters small { margin-left: 0.4em; font-size: 0.6em; color: #bdb8d1; }
+
+  /* activity */
+  .act .ahead { display: flex; align-items: center; justify-content: space-between; padding: 3em 0.9em 0.5em; }
+  .act .ahead b { font-size: 1.3em; letter-spacing: -0.03em; }
+  .act ul { list-style: none; margin: 0; padding: 0; }
+  .act li { display: flex; align-items: center; gap: 0.6em; padding: 0.6em 0.9em; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+  .aic { flex: none; display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 50%; color: #fff; }
+  .at { flex: 1; min-width: 0; }
+  .at b { display: block; font-size: 0.74em; }
+  .at small { display: block; font-size: 0.6em; color: #bdb8d1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ud { width: 0.5em; height: 0.5em; border-radius: 50%; background: #a391ff; }
+  .tabbar { position: absolute !important; left: 0.7em; right: 0.7em; bottom: 1.7em; display: flex; justify-content: space-around; padding: 0.45em 0.2em; border-radius: 99px; }
+  .tabbar span { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.1em; color: #8a849f; padding: 0.15em 0.5em; border-radius: 99px; }
+  .tabbar small { font-size: 0.5em; font-weight: 600; }
+  .tabbar .on { color: #a391ff; background: rgba(163, 145, 255, 0.16); }
+  .tabbar em { position: absolute; top: -0.2em; right: 0.2em; display: grid; place-items: center; min-width: 1.3em; height: 1.3em; border-radius: 99px; background: #a391ff; color: #120d24; font-style: normal; font-size: 0.55em; font-weight: 800; }
+
+  @media (max-width: 1100px) {
+    .row { grid-template-columns: repeat(2, 1fr); max-width: 760px; }
+  }
+  @media (max-width: 640px) {
+    .row {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 14px;
+      padding: 0 24px 10px;
+      scrollbar-width: none;
+    }
+    .row::-webkit-scrollbar { display: none; }
+    .item { flex: 0 0 78%; scroll-snap-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pin i { animation: none; }
+  }
+</style>

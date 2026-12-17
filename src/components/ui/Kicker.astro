@@ -1,0 +1,6 @@
+---
+// Chapter label above a section title: "02 — Mod features".
+interface Props { n: string; label: string; class?: string }
+const { n, label, class: cls = '' } = Astro.props;
+---
+<p class={`kicker ${cls}`} data-reveal><b>{n}</b><i aria-hidden="true"></i>{label}</p>

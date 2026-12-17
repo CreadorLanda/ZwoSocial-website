@@ -1,0 +1,41 @@
+---
+import type { Content } from '../../i18n/content';
+import Icon from '../ui/Icon.astro';
+interface Props { t: Content['app']['privacy'] }
+const { t } = Astro.props;
+---
+
+<div class="priv">
+  <canvas class="lq" data-liquid="dark" data-scale="0.6" aria-hidden="true"></canvas>
+  <div class="head glassy"><Icon name="chevron-back" size={20} /><b>{t.title}</b></div>
+  <p class="sec">{t.section}</p>
+  <ul class="glassy">
+    {t.rows.map((r) => (
+      <li>
+        <span class="ic"><Icon name={r.icon} size={16} /></span>
+        <div><b>{r.t}</b><small>{r.d}</small></div>
+        <span class={`sw ${r.on ? 'on' : ''}`}><i /></span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .priv { position: absolute; inset: 0; background: #0b0914; color: #f5f3ff; }
+  .lq { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .head, .sec, ul { position: relative; }
+  .head { display: flex; align-items: center; gap: 0.6em; padding: 0.7em 0.9em; margin: 2.9em 0.6em 0; border-radius: 1.4em; padding-top: 0.7em; padding-bottom: 0.7em; }
+  .head b { font-size: 1.1em; }
+  .sec { margin: 1.3em 1.1em 0.5em; font-size: 0.66em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #a391ff; }
+  ul { list-style: none; margin: 0 0.7em; padding: 0; border-radius: 1.4em; overflow: hidden; }
+  li { display: flex; align-items: center; gap: 0.7em; padding: 0.8em; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  li:last-child { border: 0; }
+  .ic { display: grid; place-items: center; width: 2.1em; height: 2.1em; border-radius: 0.65em; background: rgba(163,145,255,0.16); color: #a391ff; flex: none; }
+  li div { flex: 1; min-width: 0; }
+  li b { display: block; font-size: 0.82em; }
+  li small { display: block; font-size: 0.66em; color: #ada7c2; }
+  .sw { position: relative; width: 2.5em; height: 1.45em; border-radius: 99px; background: rgba(255,255,255,0.18); flex: none; transition: background .3s; }
+  .sw i { position: absolute; top: 0.15em; left: 0.15em; width: 1.15em; height: 1.15em; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .3s; }
+  .sw.on { background: #a391ff; }
+  .sw.on i { transform: translateX(1.05em); }
+</style>

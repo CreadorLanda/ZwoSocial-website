@@ -1,0 +1,561 @@
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/onest';
+@import '@fontsource/jetbrains-mono/500.css';
+
+/* Tokens follow the app's design system (Socilaize/docs/tech/design-system.md):
+   brand 600 on light surfaces, brand 400 on dark. */
+:root {
+  --brand-50: #f2efff;
+  --brand-100: #e6e0ff;
+  --brand-200: #cec2ff;
+  --brand-300: #b3a2ff;
+  --brand-400: #9680ff;
+  --brand-500: #7a5cff;
+  --brand-600: #5b3df5;
+  --brand-700: #4a2fd1;
+  --brand-800: #3b26a6;
+
+  --n-0: #ffffff;
+  --n-50: #f8f8fb;
+  --n-100: #f1f1f6;
+  --n-200: #e6e6ee;
+  --n-300: #d2d2dd;
+  --n-400: #8e8ea0;
+  --n-500: #686879;
+  --n-600: #4b4b5a;
+  --n-800: #23232e;
+  --n-900: #15151d;
+  --n-1000: #0b0b10;
+
+  /* "ZwoSocial Liquid" theme tokens (mobile/data/theme-store.ts) */
+  --night: #0b0914;
+  --night-2: #17141f;
+  --liquid-bg: #f3f1fa;
+  --liquid-primary: #a391ff;
+  --liquid-accent: #38bdf8;
+  --liquid-text: #14121f;
+  --liquid-text-2: #55516a;
+  --night-line: rgba(255, 255, 255, 0.08);
+
+  /* pastel surfaces for the expressive cards */
+  --lilac: #b8a8ff;
+  --lilac-ink: #2e1f7d;
+  --sky: #96d4ff;
+  --sky-ink: #0c3a5e;
+  --pink: #f6a3d6;
+  --pink-ink: #6a1546;
+  --mint: #9ce6c3;
+  --mint-ink: #0f4a31;
+  --butter: #ffe27a;
+  --butter-ink: #5b4300;
+
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Onest Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --radius-xl: 32px;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --page-pad: clamp(8px, 1.2vw, 14px);
+  --max: 1180px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+body {
+  margin: 0;
+  background: var(--liquid-bg);
+  color: var(--liquid-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-500);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+::selection {
+  background: var(--brand-200);
+  color: var(--n-900);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.container {
+  width: min(100% - 40px, var(--max));
+  margin-inline: auto;
+}
+
+/* ---------- Type ---------- */
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-variation-settings: 'opsz' 96, 'wdth' 100;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.h-xl {
+  font-size: clamp(2.5rem, 6.2vw, 5.4rem);
+}
+
+.h-lg {
+  font-size: clamp(2.1rem, 4.6vw, 3.9rem);
+}
+
+.h-md {
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.lede {
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  color: var(--n-500);
+  max-width: 34rem;
+  margin: 0 auto;
+  text-wrap: pretty;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+/* Words are wrapped by the motion script for the blur-in reveal. */
+.word {
+  display: inline-block;
+  will-change: filter, opacity, transform;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 44px;
+  padding: 0 1.2rem;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: transform 0.4s var(--ease-out), background-color 0.25s, box-shadow 0.4s var(--ease-out);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--brand-600);
+  color: #fff;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 8px 24px -8px rgba(91, 61, 245, 0.7);
+}
+
+.btn-primary:hover {
+  background: var(--brand-700);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 14px 30px -10px rgba(91, 61, 245, 0.85);
+}
+
+.btn-primary .spark {
+  transition: transform 0.5s var(--ease-out);
+}
+
+.btn-primary:hover .spark {
+  transform: rotate(90deg) scale(1.15);
+}
+
+.store {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 54px;
+  padding: 0 1.2rem 0 1rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(18px) saturate(1.6);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset;
+  line-height: 1.05;
+  text-align: left;
+  transition: transform 0.4s var(--ease-out), border-color 0.25s;
+}
+
+.store:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.store small {
+  display: block;
+  font-size: 0.62rem;
+  opacity: 0.8;
+}
+
+.store strong {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.store svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+/* ---------- Phone ---------- */
+.phone {
+  --pw: 260px;
+  position: relative;
+  width: var(--pw);
+  aspect-ratio: 9 / 19.4;
+  border-radius: calc(var(--pw) * 0.17);
+  padding: calc(var(--pw) * 0.035);
+  background: linear-gradient(150deg, #3a3a46, #15151c 40%, #2a2a33);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 0 0 2px #0c0c11,
+    0 40px 80px -30px rgba(0, 0, 0, 0.75),
+    0 0 120px -40px rgba(122, 92, 255, 0.35);
+  flex: none;
+}
+
+.phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--pw) * 0.14);
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-size: calc(var(--pw) * 0.047);
+  isolation: isolate;
+}
+
+.phone-island {
+  position: absolute;
+  top: calc(var(--pw) * 0.035);
+  left: 50%;
+  translate: -50% 0;
+  width: 32%;
+  height: calc(var(--pw) * 0.09);
+  border-radius: 999px;
+  background: #000;
+  z-index: 5;
+}
+
+.phone-status {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--pw) * 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10% 0 12%;
+  font-size: calc(var(--pw) * 0.05);
+  font-weight: 600;
+  z-index: 4;
+}
+
+.phone-status .bars {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.phone-status .bars i {
+  display: block;
+  width: calc(var(--pw) * 0.06);
+  height: calc(var(--pw) * 0.03);
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.9;
+}
+
+.phone-status .bars i:first-child {
+  width: calc(var(--pw) * 0.045);
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+
+.phone-home {
+  position: absolute;
+  bottom: calc(var(--pw) * 0.03);
+  left: 50%;
+  translate: -50% 0;
+  width: 36%;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.85);
+  z-index: 5;
+}
+
+/* ---------- Chat bubbles (used inside phones) ---------- */
+.bubble {
+  max-width: 78%;
+  padding: 0.55em 0.85em;
+  border-radius: 1.1em;
+  font-size: 0.92em;
+  line-height: 1.3;
+  width: fit-content;
+}
+
+.bubble.them {
+  background: #23232e;
+  border-bottom-left-radius: 0.35em;
+}
+
+.bubble.me {
+  margin-left: auto;
+  background: var(--brand-600);
+  border-bottom-right-radius: 0.35em;
+}
+
+/* ---------- Notification card ---------- */
+.note {
+  display: flex;
+  gap: 10px;
+  width: 270px;
+  padding: 11px 13px;
+  border-radius: 16px;
+  background: rgba(30, 30, 44, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  color: #fff;
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.note img {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  flex: none;
+}
+
+.note .note-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.note strong {
+  font-weight: 600;
+  font-size: 12.5px;
+}
+
+.note time {
+  opacity: 0.45;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.note p {
+  margin: 2px 0 0;
+  opacity: 0.68;
+}
+
+/* ---------- Pills / chips ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 40px;
+  padding: 0 1rem 0 0.4rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 0.95rem;
+}
+
+/* ---------- Reveal helpers (motion script removes the hidden state) ---------- */
+.js [data-reveal] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Real screenshot inside a phone frame */
+.phone-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Light app screens get a dark status bar */
+.phone-screen.light .phone-status {
+  color: #15151d;
+}
+
+.phone-screen.light .phone-home {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+}
+
+.note-ic {
+  position: relative;
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+
+.note-badge:not(:empty) {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--brand-600);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.note-badge .icon {
+  width: 11px;
+  height: 11px;
+}
+
+/* ---------- Liquid glass ---------- */
+/* Dark glass, as GlassSurface draws it: blur, then the surface colour on top
+   at partial opacity (glassIntensity 70 -> 0.43), so text holds its contrast. */
+.glassy {
+  background: rgba(23, 20, 31, 0.43);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px) saturate(1.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(20, 16, 40, 0.1);
+  backdrop-filter: blur(22px) saturate(1.6);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 20px 40px -28px rgba(30, 20, 80, 0.35);
+}
+
+.liquid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  display: block;
+}
+
+/* Film grain over the flow: hides the upscaled shader and adds depth. */
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Chapter labels ---------- */
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin: 0 auto 18px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--kicker, #5b3df5);
+}
+.kicker b {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0;
+  opacity: 0.7;
+}
+.kicker i {
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+}
+.kicker.left { margin-inline: 0; }
+.kicker.on-dark { --kicker: #c4b8ff; }

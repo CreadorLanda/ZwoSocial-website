@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from './Nav.astro';
+import Hero from './Hero.astro';
+import Story from './Story.astro';
+import Deal from './Deal.astro';
+import Features from './Features.astro';
+import How from './How.astro';
+import Lives from './Lives.astro';
+import More from './More.astro';
+import Privacy from './Privacy.astro';
+import Showcase from './Showcase.astro';
+import Included from './Included.astro';
+import Cta from './Cta.astro';
+import Faq from './Faq.astro';
+import Footer from './Footer.astro';
+import { content, type Lang } from '../i18n/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+---
+
+<Base lang={lang} title={t.meta.title} description={t.meta.description}>
+  <Nav t={t.nav} />
+  <main>
+    <Hero t={t.hero} stores={t.stores} app={t.app} />
+    <Story t={t.story} />
+    <Deal t={t.deal} />
+    <Features t={t.features} />
+    <Showcase t={t.showcase} app={t.app} hero={t.hero} />
+    <Privacy t={t.privacy} />
+    <How t={t.how} />
+    <More t={t.more} app={t.app} />
+    <Lives t={t.lives} />
+    <Included t={t.included} />
+    <Cta t={t.cta} stores={t.stores} app={t.app} />
+    <Faq t={t.faq} />
+  </main>
+  <Footer t={t.footer} nav={t.nav} />
+</Base>

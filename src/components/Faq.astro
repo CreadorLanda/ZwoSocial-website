@@ -1,0 +1,44 @@
+---
+import Kicker from './ui/Kicker.astro';
+import type { Content } from '../i18n/content';
+interface Props { t: Content['faq'] }
+const { t } = Astro.props;
+---
+
+<section class="faq" id="faq">
+  <Kicker n="07" label={t.kicker} />
+  <h2 class="display h-lg" data-split>{t.title}</h2>
+  <div class="list">
+    {t.items.map((it, i) => (
+      <div class={`item ${i === 0 ? 'open' : ''}`} data-faq data-reveal>
+        <h3>
+          <button aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`faq-${i}`} id={`faq-q-${i}`}>
+            {it.q}<span class="pm" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="ans" id={`faq-${i}`} role="region" aria-labelledby={`faq-q-${i}`}>
+          <div><p>{it.a}</p></div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .faq { padding: clamp(80px, 10vw, 130px) 20px; text-align: center; }
+  .list { max-width: 760px; margin: 44px auto 0; display: grid; gap: 10px; text-align: left; }
+  .item { border-radius: 20px; background: rgba(255, 255, 255, 0.62); border: 1px solid rgba(20, 16, 40, 0.08); transition: background 0.3s; }
+  .item:hover { background: rgba(255, 255, 255, 0.9); }
+  .item.open { background: #fff; }
+  h3 { margin: 0; }
+  button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; font-size: 0.98rem; font-weight: 600; text-align: left; }
+  .pm { position: relative; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--brand-600); transition: transform 0.4s var(--ease-out); }
+  .pm::before, .pm::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 2px; margin: -1px 0 0 -5px; border-radius: 2px; background: #fff; transition: transform 0.4s var(--ease-out); }
+  .pm::after { transform: rotate(90deg); }
+  .open .pm::after { transform: rotate(0); }
+  .open .pm { transform: rotate(180deg); }
+  .ans { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s var(--ease-out); }
+  .open .ans { grid-template-rows: 1fr; }
+  .ans > div { overflow: hidden; }
+  .ans p { margin: 0; padding: 0 20px 20px; color: var(--n-500); font-size: 0.92rem; max-width: 40rem; }
+</style>
