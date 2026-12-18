@@ -28,8 +28,35 @@ const to = (href: string) => (href.startsWith('#') ? `${home}${href}` : href);
       {t.cta}
       <svg class="spark" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z"/></svg>
     </a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu" data-burger>
+      <span></span><span></span>
+    </button>
+  </div>
+  <div class="sheet" id="mobile-menu" data-sheet hidden>
+    <ul>
+      {t.links.map((l) => <li><a href={to(l.href)}>{l.label}</a></li>)}
+    </ul>
+    <a class="btn btn-primary sheet-cta" href={to('#download')}>{t.cta}</a>
   </div>
 </header>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  const burger = nav?.querySelector<HTMLButtonElement>('[data-burger]');
+  const sheet = nav?.querySelector<HTMLElement>('[data-sheet]');
+  if (nav && burger && sheet) {
+    const set = (open: boolean) => {
+      nav.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      sheet.hidden = !open;
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+    };
+    burger.addEventListener('click', () => set(!nav.classList.contains('open')));
+    sheet.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+    matchMedia('(min-width: 961px)').addEventListener('change', (e) => { if (e.matches) set(false); });
+  }
+</script>
 
 <style>
   .nav {
@@ -116,11 +143,57 @@ const to = (href: string) => (href.startsWith('#') ? `${home}${href}` : href);
     height: 42px;
     font-size: 0.9rem;
   }
+  .burger, .sheet { display: none; }
+  .burger {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 99px;
+    background: rgba(91, 61, 245, 0.08);
+    color: var(--liquid-text);
+    cursor: pointer;
+  }
+  .burger span {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.25s, top 0.25s;
+  }
+  .burger span:nth-child(1) { top: 16px; }
+  .burger span:nth-child(2) { top: 24px; }
+  .nav.open .burger span:nth-child(1) { top: 20px; transform: rotate(45deg); }
+  .nav.open .burger span:nth-child(2) { top: 20px; transform: rotate(-45deg); }
   @media (max-width: 960px) {
     nav { display: none; }
+    .burger { display: block; }
+    .nav.open { border-radius: 28px; }
+    .nav.open .sheet {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      padding: 14px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(24px) saturate(1.8);
+      -webkit-backdrop-filter: blur(24px) saturate(1.8);
+      box-shadow: 0 24px 50px -18px rgba(20, 10, 60, 0.5);
+    }
+    .sheet ul { flex-direction: column; gap: 2px; }
+    .sheet ul a { padding: 0.85rem 1rem; font-size: 1.05rem; border-radius: 16px; }
+    .sheet-cta { justify-content: center; height: 48px; }
   }
   @media (max-width: 480px) {
     .gh { display: none; }
     .brand span { display: none; }
+    .right .btn { display: none; }
   }
 </style>
