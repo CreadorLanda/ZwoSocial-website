@@ -6,7 +6,8 @@ import Footer from '../Footer.astro';
 import Stores from '../ui/Stores.astro';
 import ArticleCard from './ArticleCard.astro';
 import { content, type Lang } from '../../i18n/content';
-import { ARTICLES, HOME, graph, organization, breadcrumbs, article as articleLd } from '../../lib/seo';
+import { abs, ARTICLES, HOME, graph, organization, breadcrumbs, faqPage, article as articleLd } from '../../lib/seo';
+import { markdownPath, wordCount } from '../../lib/llms';
 import { articlesIn, articlePath, translationOf, readingMinutes, formatDate, type Article } from '../../lib/articles';
 
 interface Props { entry: Article }
@@ -23,7 +24,8 @@ const d = entry.data;
 
 const jsonld = graph(
   organization(),
-  articleLd({ lang, title: d.title, description: d.description, path, date: d.date, updated: d.updated, tags: d.tags }),
+  articleLd({ lang, title: d.title, description: d.description, path, date: d.date, updated: d.updated, tags: d.tags, words: wordCount(entry) }),
+  ...(d.faq.length > 0 ? [{ ...faqPage(d.faq), '@id': `${abs(path)}#faq`, url: abs(path) }] : []),
   breadcrumbs([
     { name: t.articles.home, path: HOME[lang] },
     { name: t.articles.kicker, path: ARTICLES[lang] },
@@ -32,7 +34,7 @@ const jsonld = graph(
 );
 ---
 
-<Base lang={lang} title={d.title.length > 52 ? d.title : `${d.title} — ZwoSocial`} description={d.description} alternates={alternates} type="article" published={d.date} modified={d.updated ?? d.date} jsonld={jsonld}>
+<Base lang={lang} title={d.title.length > 52 ? d.title : `${d.title} — ZwoSocial`} description={d.description} alternates={alternates} type="article" published={d.date} modified={d.updated ?? d.date} jsonld={jsonld} markdown={markdownPath(entry)}>
   <Nav t={t.nav} home={HOME[lang]} langHref={alternates[other] ?? ARTICLES[other]} />
   <main class="page">
     <article>
@@ -51,6 +53,17 @@ const jsonld = graph(
       </header>
       <div class="prose">
         <Content />
+        {d.faq.length > 0 && (
+          <section class="faq" aria-labelledby="faq">
+            <h2 id="faq">{t.faq.title}</h2>
+            {d.faq.map((f) => (
+              <>
+                <h3>{f.q}</h3>
+                <p>{f.a}</p>
+              </>
+            ))}
+          </section>
+        )}
       </div>
     </article>
 
@@ -77,6 +90,8 @@ const jsonld = graph(
 <style>
   .page { width: min(100% - 40px, var(--max)); margin: 0 auto; padding: 140px 0 90px; }
   .head, .prose { max-width: 44rem; margin-inline: auto; }
+  /* Anchored headings (#faq, shared links) clear the floating nav. */
+  .prose :global(h2), .prose :global(h3) { scroll-margin-top: 110px; }
   .crumbs { display: flex; gap: 8px; margin-bottom: 22px; font-size: 0.85rem; color: var(--n-500); }
   .crumbs a:hover { color: var(--brand-600); }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 18px; padding: 0; }

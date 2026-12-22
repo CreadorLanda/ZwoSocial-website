@@ -6,6 +6,19 @@ slug: verificados
 key: badges
 date: 2026-12-22T12:00:00Z
 tags: ['Selos', 'Segurança', 'Guia']
+faq:
+  - q: 'O que significa o selo azul no ZwoSocial?'
+    a: 'O selo azul, em forma de gota com um visto, é o selo Verificado. Indica uma pessoa real cuja identidade foi confirmada pela equipa ZwoSocial, como um criador de conteúdos, um artista ou uma figura pública.'
+  - q: 'Como se reconhece um selo falso?'
+    a: 'Ao tocar num selo autêntico abre-se sempre um painel que explica o seu significado. Um emoji como ✔️ incluído no nome é apenas texto e não abre esse painel.'
+  - q: 'Quem atribui os selos de verificação?'
+    a: 'Exclusivamente a equipa ZwoSocial, após confirmar a identidade do titular da conta. De momento, a aplicação não disponibiliza um pedido de selo.'
+  - q: 'É possível pagar por um selo de verificação?'
+    a: 'Os selos Verificado, Marca e Instituição podem ser mantidos com um plano mensal, mas só depois de a equipa confirmar a identidade do titular. O selo Oficial Zwo não está à venda.'
+  - q: 'O que acontece se o plano de verificação não for renovado?'
+    a: 'O selo é retirado três dias após o fim do período pago. A renovação antes do termo prolonga o selo a partir da data em que terminaria.'
+  - q: 'Uma conta verificada tem acesso às minhas mensagens?'
+    a: 'Não. As conversas com contas verificadas são cifradas de ponta a ponta, tal como todas as outras. O selo atesta apenas a identidade da conta.'
 ---
 
 Num serviço de mensagens em que cada pessoa escolhe livremente o nome que apresenta, é necessário um meio fiável de identificar quem está do outro lado. Os selos de verificação cumprem essa função: são uma marca apresentada junto ao nome que indica que a equipa ZwoSocial confirmou a identidade do titular da conta.

@@ -2,8 +2,8 @@
 
 Cada artigo é um ficheiro Markdown, um por língua:
 
-- Inglês: `src/content/articles/en/<slug>.md` → `zwosocial.com/articles/<slug>/`
-- Português: `src/content/articles/pt/<slug>.md` → `zwosocial.com/pt/artigos/<slug>/`
+- Inglês: `src/content/articles/en/<slug>.md` → `www.zwosocial.com/articles/<slug>/`
+- Português: `src/content/articles/pt/<slug>.md` → `www.zwosocial.com/pt/artigos/<slug>/`
 
 ## Cabeçalho
 
@@ -18,6 +18,9 @@ date: 2026-12-17T09:00:00Z
 updated: 2027-01-10   # opcional, quando reveres o artigo
 tags: ['Modo ghost', 'Privacidade']   # a primeira aparece no cartão
 draft: false          # true esconde o artigo do site, do sitemap e do RSS
+faq:                  # opcional: perguntas que o artigo responde, no fim da página e em JSON-LD
+  - q: 'A pergunta tal como as pessoas a fazem?'
+    a: 'Uma resposta curta e completa, que se entenda sem ler o resto do artigo.'
 ---
 ```
 
@@ -26,8 +29,9 @@ O build falha se faltar um campo ou se o título ou a descrição tiverem o tama
 ## Tudo o resto é automático
 
 - Página do artigo com breadcrumbs, tempo de leitura, chamada para descarregar a app e artigos relacionados
-- `canonical`, `hreflang`, Open Graph, cartão do Twitter/X e JSON-LD (`BlogPosting`, `BreadcrumbList`)
+- `canonical`, `hreflang`, Open Graph, cartão do Twitter/X e JSON-LD (`BlogPosting`, `BreadcrumbList` e `FAQPage` quando há `faq`)
 - Entrada em `/sitemap.xml`, `/rss.xml` e `/pt/rss.xml`
+- Para assistentes de IA: cópia em Markdown ao lado da página (`/pt/artigos/<slug>.md`), entrada em `/llms.txt` e o texto completo em `/llms-full.txt`
 
 ## Boas práticas
 

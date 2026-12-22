@@ -6,6 +6,19 @@ slug: verified
 key: badges
 date: 2026-12-22T12:00:00Z
 tags: ['Badges', 'Safety', 'Guide']
+faq:
+  - q: 'What does the blue badge mean on ZwoSocial?'
+    a: 'The blue badge, a drop with a tick, is the Verified badge. It indicates a real person whose identity has been confirmed by the ZwoSocial team, such as a content creator, an artist or a public figure.'
+  - q: 'How can a fake badge be recognised?'
+    a: 'Tapping an authentic badge always opens a panel explaining what it means. An emoji such as ✔️ included in a name is merely text and does not open that panel.'
+  - q: 'Who awards verification badges?'
+    a: 'Only the ZwoSocial team, after confirming the identity of the account holder. At present, the application does not offer a way to request a badge.'
+  - q: 'Can a verification badge be paid for?'
+    a: 'The Verified, Brand and Institution badges may be maintained through a monthly plan, but only after the team has confirmed the holder’s identity. The Official Zwo badge is not for sale.'
+  - q: 'What happens if the verification plan is not renewed?'
+    a: 'The badge is removed three days after the end of the paid period. Renewing before it ends extends the badge from the date on which it would have ended.'
+  - q: 'Does a verified account have access to my messages?'
+    a: 'No. Conversations with verified accounts are end-to-end encrypted, as are all others. A badge only attests to the identity of the account.'
 ---
 
 In a messaging service where every person chooses the name they display, a reliable means of identifying who is on the other side is essential. Verification badges serve that purpose: a mark shown next to a name indicating that the ZwoSocial team has confirmed the identity of the account holder.

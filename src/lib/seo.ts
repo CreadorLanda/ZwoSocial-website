@@ -3,7 +3,9 @@
 import { REPO, STORE } from '../i18n/content';
 import type { Lang } from '../i18n/content';
 
-export const SITE = 'https://zwosocial.com';
+// The host the site is served from. zwosocial.com answers with a 308 to www,
+// so canonicals, hreflang and the sitemap must name www or they point at a redirect.
+export const SITE = 'https://www.zwosocial.com';
 export const NAME = 'ZwoSocial';
 
 export const LOCALE: Record<Lang, string> = { en: 'en_US', pt: 'pt_PT' };
@@ -90,9 +92,11 @@ export function article(a: {
   date: Date;
   updated?: Date;
   tags: string[];
+  words?: number;
 }) {
   return {
     '@type': 'BlogPosting',
+    '@id': `${abs(a.path)}#article`,
     headline: a.title,
     description: a.description,
     url: abs(a.path),
@@ -102,6 +106,10 @@ export function article(a: {
     dateModified: (a.updated ?? a.date).toISOString(),
     image: ogImage(a.lang),
     keywords: a.tags.join(', '),
+    ...(a.tags[0] ? { articleSection: a.tags[0] } : {}),
+    ...(a.words ? { wordCount: a.words } : {}),
+    isAccessibleForFree: true,
+    isPartOf: { '@id': SITE_ID },
     author: { '@id': ORG_ID },
     publisher: { '@id': ORG_ID },
     about: { '@id': APP_ID },
