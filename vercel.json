@@ -1,0 +1,53 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path((?!\\.well-known/|_zwo/|[aicublps]/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "zwosocial.com"
+        }
+      ],
+      "destination": "https://www.zwosocial.com/:path",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/.well-known/assetlinks.json",
+      "destination": "https://api.zwosocial.com/.well-known/assetlinks.json"
+    },
+    {
+      "source": "/.well-known/apple-app-site-association",
+      "destination": "https://api.zwosocial.com/.well-known/apple-app-site-association"
+    },
+    {
+      "source": "/_zwo/:file",
+      "destination": "https://api.zwosocial.com/_zwo/:file"
+    },
+    {
+      "source": "/:kind(a|i|c|u|b|l|p|s)/:id",
+      "destination": "https://api.zwosocial.com/:kind/:id"
+    },
+    {
+      "source": "/:kind(a|i|c|u|b|l|p|s)/:id/",
+      "destination": "https://api.zwosocial.com/:kind/:id"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/:path((?!\\.well-known/|_zwo/|[aicublps]/).*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}
