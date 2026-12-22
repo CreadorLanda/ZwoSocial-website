@@ -17,6 +17,8 @@ const articles = defineCollection({
     updated: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    /** Questions answered at the end of the article, also sent as FAQPage JSON-LD. */
+    faq: z.array(z.object({ q: z.string().min(10).max(160), a: z.string().min(20).max(500) })).default([]),
   }),
 });
 
