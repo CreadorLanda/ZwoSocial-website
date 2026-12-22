@@ -33,6 +33,10 @@ O build falha se faltar um campo ou se o título ou a descrição tiverem o tama
 - Entrada em `/sitemap.xml`, `/rss.xml` e `/pt/rss.xml`
 - Para assistentes de IA: cópia em Markdown ao lado da página (`/pt/artigos/<slug>.md`), entrada em `/llms.txt` e o texto completo em `/llms-full.txt`
 
+## Depois de publicar
+
+Quando o deploy chegar à produção, corre `bun run indexnow`: avisa o Bing (e Yandex, Seznam, Naver) de todas as páginas do sitemap. Para o Google, pede a indexação do artigo na Inspeção de URLs do Search Console.
+
 ## Boas práticas
 
 - Um tema por artigo, com o título na forma como as pessoas pesquisam ("o GB WhatsApp é seguro").
